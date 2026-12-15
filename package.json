@@ -1,0 +1,12 @@
+{
+  "name": "godavari-village-ride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/check.cjs",
+    "start": "node scripts/serve.cjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}
