@@ -27,18 +27,89 @@ h1,h2,p{margin:0}h1{font:normal clamp(48px,9vw,157px)/1 Georgia,serif;letter-spa
   .controls-help { font-size: 15px; line-height: 1.5; }
   .controls-help .item { gap: 10px; }
   .controls-help .item span:last-child { white-space: nowrap; font-weight: 600; }
+}
+
+/* The theatre ticket and the eight stretches of road. */
+.goal{font-size:clamp(14px,1.15vw,18px);font-weight:500;margin-top:1.55em;color:#fff5d9;text-shadow:0 1px 5px #072416}
+#home .actions{margin-top:1.45em}
+#loc{min-width:240px;background:#0e2c26f2;border:1px solid #fff1bb40;box-shadow:0 4px 16px #132b2126}
+.routeLine{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#stage,.stats{font-variant-numeric:tabular-nums;color:#ffda8a;font-size:13px;font-weight:600}
+#stage{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+#speed{color:#fff9e6;white-space:nowrap}
+#track{height:5px;border-radius:6px;overflow:hidden}
+#progress{background:#ffca62;border-radius:inherit}
+#msg{background:#112c26ed;color:#fff0bf;border:1px solid #ffdd8944;font-weight:600}
+#hud.arriving>*:not(#msg){display:none}
+#hud.arriving #msg{top:8%;font:20px Georgia,serif}
+#touch button,#quick button,.round{background-color:#102d27e8;box-shadow:0 2px 8px #0a211626}
+#touch #gas,#quick .live,#end button[data-act=restart]{background:#ffce70;color:#1d3326}
+#touch button.live,#touch #gas.live{color:#192c22;background:#fff4ce;box-shadow:0 0 0 3px #ffbf50}
+#touch button span{display:block;font-size:11px;line-height:1.15}
+#touch svg{stroke-width:2.45}
+#touch button[data-key=down]{height:60px}
+#touch .row{flex-wrap:nowrap}
+#end button:focus-visible,button:focus-visible{outline:3px solid #e08832;outline-offset:3px}
+#end #result{font-weight:600}
+#end button[data-act=restart]{border-color:#a55c18}
+#hud .bar .row{justify-content:flex-end}
+#hud .bar{gap:8px}
+@media(max-width:740px),(max-height:500px){
+ #loc{min-width:182px;padding:8px 11px}
+ #stage{font-size:10px}.stats{font-size:11px}
+ .routeLine{gap:8px}#track{margin-top:6px}
+ #home .goal{font-size:13px;margin-top:12px;max-width:310px}
+ #home .actions{margin-top:12px}
+ #hud .round{width:42px;height:42px}
+}
+@media(max-width:430px){
+ #hud .bar .row{display:grid;grid-template-columns:repeat(2,42px)}
+ #loc{flex:1;max-width:230px;min-width:0}
+ #msg{top:max(118px,21%)}
+ #hud .bar .row button:last-child{grid-column:2}
+ #where{line-height:1.2}
+}
+@media(max-aspect-ratio:4/5){
+ #home{background:linear-gradient(#10271fca,#10271f99 32%,transparent 51%,transparent 68%,#0f231ee3 98%)}
+ #home .goal{margin:10px auto 0;padding:0 16px;text-wrap:balance}
+ #title h1{font-size:min(16vw,10vh)}
+ #home .actions{padding:0 8px;gap:8px;bottom:max(13%,74px)}
+ #home .actions button{min-height:44px}
+ #home .foot button{min-height:38px}
+}
+@media(max-width:365px){
+ #home .actions button{font-size:12px;padding:.6em .83em}
+ #home .foot .row{gap:2px}
+ .stats{font-size:10.5px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #home .goal{font-size:12px;margin-top:7px;max-width:275px}
+ #home .actions{margin-top:10px}
+ #title h1{font-size:min(10vw,15vh)}
+ #msg{top:var(--edge);max-width:33%;padding:7px 10px;font-size:11px}
+ .touch #quick{bottom:calc(var(--edge) + 81px)}
+}
+@media(max-height:420px) and (max-width:680px) and (orientation:landscape){
+ #msg{top:25%;max-width:45%}
+}
+@media(min-width:741px) and (max-width:1020px){#hint{bottom:calc(var(--edge) + 56px)}}
+@media(pointer:coarse){
+ #quick{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + clamp(84px,14vmin,124px))}
+ #touch,#hud,#home{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+ #hud,#home{padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right));padding-top:max(var(--edge),env(safe-area-inset-top))}
 }</style></head><body>
 <canvas id="screen" aria-label="Godavari village cycling scene"></canvas><div id="shade"></div>
 <section id="home"><div class="bar"><div class="logo"><svg viewBox="0 0 44 40"><path d="M2 22H42M9 19A13 13 0 0 1 35 19M22 1V5M5 7L9 11M39 7L35 11M2 28Q8 24 15 28T29 28T42 28M6 35Q12 31 20 35T37 35"/></svg>STUDIO 369</div><div class="row"><button data-act="lang">తెలుగు</button><button class="round" data-act="mute" aria-label="Sound"></button><button class="round" data-act="settings" aria-label="Settings"></button></div></div>
 <div id="title"><div class="tel" lang="te">గోదావరి</div><h1>GODAVARI</h1><div class="subtitle" data-en="The Village Ride" data-te="పల్లె ప్రయాణం">The Village Ride</div>
+<p class="goal" data-en="Ride 1.15 km to Sri Lakshmi Theatre for the first show." data-te="మొదటి ఆట కోసం శ్రీ లక్ష్మి థియేటర్‌కు 1.15 కి.మీ. తొక్కండి."></p>
 <div class="row actions"><button class="primary" data-act="play"><i data-icon="play"></i><span data-en="Start riding" data-te="ప్రయాణం మొదలు">Start riding</span></button><button data-act="tour"><i data-icon="film"></i><span data-en="Cinematic tour" data-te="చిత్ర విహారం">Cinematic tour</span></button></div></div>
 <div class="bar foot"><div class="row"><button class="quiet" data-act="controls" data-en="Controls" data-te="నియంత్రణలు">Controls</button><button class="quiet" data-act="journal" data-en="Journal" data-te="జ్ఞాపకాలు">Journal</button><button class="quiet" data-act="credits" data-en="Credits" data-te="కృతజ్ఞతలు">Credits</button><button class="quiet" data-act="full" data-en="Fullscreen" data-te="పూర్తి తెర">Fullscreen</button></div><div class="cap">Andhra Pradesh &nbsp; • &nbsp; India</div></div></section>
-<section id="hud" hidden><div class="bar"><div id="loc"><div id="where"></div><div class="cap" id="distance"></div><div id="track"><div id="progress"></div></div></div><div class="row"><button class="round" data-act="cam" aria-label="Change view"></button><button class="round" data-act="photo" aria-label="Photo mode"></button><button class="round" data-act="bell" aria-label="Bicycle bell"></button><button class="round" data-act="pause" aria-label="Pause"></button></div></div>
-<div id="hint"><span data-en="W / ↑  Pedal　 A D  Steer　 S  Brake　 Space  Cruise" data-te="W  తొక్కండి　 A D  తిప్పండి　 S  బ్రేక్　 Space  ఆటో"></span><button data-act="dismiss">×</button></div><div id="msg" hidden></div><div id="info" hidden></div>
+<section id="hud" hidden><div class="bar"><div id="loc"><div class="routeLine"><span id="where"></span><span id="stage"></span></div><div class="routeLine stats"><span id="distance"></span><span id="speed"></span></div><div id="track"><div id="progress"></div></div></div><div class="row"><button class="round" data-act="cam" aria-label="Change view"></button><button class="round" data-act="photo" aria-label="Photo mode"></button><button class="round" data-act="bell" aria-label="Bicycle bell"></button><button class="round" data-act="pause" aria-label="Pause"></button></div></div>
+<div id="hint"><span data-en="W / ↑  Pedal　 A D  Steer　 S  Brake　 Space  Cruise" data-te="W  తొక్కండి　 A D  తిప్పండి　 S  బ్రేక్　 Space  ఆటో"></span><button data-act="dismiss" aria-label="Dismiss hint">×</button></div><div id="msg" role="status" hidden></div><div id="info" hidden></div>
 <div id="quick" class="row"><button data-act="visit" hidden></button><button data-act="cruise">Cruise</button></div>
-<div id="touch" hidden><div class="row"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div class="row"><button data-key="down" aria-label="Brake">■</button><button class="primary" data-key="up" id="gas" aria-label="Pedal">▲</button></div></div></section>
+<div id="touch" hidden><div class="row"><button data-key="left" aria-label="Steer left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button data-key="right" aria-label="Steer right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></div><div class="row"><button data-key="down" aria-label="Brake"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6H18V18H6Z"/></svg><span data-en="Brake" data-te="బ్రేక్"></span></button><button class="primary" data-key="up" id="gas" aria-label="Pedal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15L12 8L19 15"/></svg><span data-en="Pedal" data-te="తొక్కండి"></span></button></div></div></section>
 <section id="photo" hidden><div class="cap">Drag to orbit · Scroll to zoom</div><div class="row"><button data-act="out">−</button><button data-act="in">+</button><button data-act="rise">↑</button><button data-act="fall">↓</button><button data-act="panL">←</button><button data-act="panR">→</button><button data-act="snap" class="primary">Save PNG</button><button data-act="back">Done</button></div></section>
-<div id="end" hidden><div class="sheet"><div class="cap">Sri Lakshmi Theatre · Velugupalli</div><hr><h2>వెలుగు</h2><strong>FIRST DAY &nbsp; / &nbsp; FIRST SHOW</strong><hr><div id="result"></div><div class="row" style="justify-content:center"><button data-act="return">Ride back</button><button data-act="restart">New ride</button><button data-act="home">Title</button></div></div></div>
+<div id="end" hidden><div class="sheet"><div class="cap">Sri Lakshmi Theatre · Velugupalli</div><hr><h2>వెలుగు</h2><strong data-en="RIDE COMPLETE · FIRST SHOW" data-te="ప్రయాణం పూర్తి · తొలి ఆట"></strong><hr><div id="result"></div><div class="row" style="justify-content:center"><button data-act="restart" data-en="Ride again" data-te="మళ్లీ తొక్కండి"></button><button data-act="return" data-en="Ride back" data-te="వెనక్కి"></button><button data-act="home">Title</button></div></div></div>
 <div id="veil" hidden><div class="sheet"><button class="round" id="close" data-act="back" aria-label="Close">×</button><div class="cap">Studio 369　/　Godavari</div><div id="panel"></div></div></div>
 <div id="loading">గోదావరి　·　Preparing the ride…</div>
 <script>(function(){
@@ -139,7 +210,14 @@ function panels(start,end,x1,x2,y,c,k=0){
  let pt=(z,x)=>at(z,x,y);quad(pt(start,x1),pt(start,x2),pt(end,x2),pt(end,x1),c,k)
 }
 function directionBoard(z,side,id,w=2.85,h=1.55){
- frame(at(z,side*4.35),atan2(slope(z),1)-side*.24);
+ // Point the painted face towards the approaching rider.
+ frame(at(z,side*4.35),atan2(slope(z),1)+side*.24);
+ if(id===0||id===1||id>=10){
+  w*=1.09;h*=1.09;
+  // Saffron caps distinguish route markers from the cinema posters.
+  box(0,2.11+h/2+.13,0,w+.22,.13,.18,0xffb839);
+  for(let j of [-1,1])box(j*w*.41,.93,0,.125,.21,.13,0xffbf3c)
+ }
  for(let j of [-1,1]){box(j*w*.41,1.23,0,.104,2.62,.113,0x4b4432);box(j*w*.41,.36,0,.18,.74,.2,cream)}
  box(0,2.11,0,w+.13,h+.13,.12,cream);box(0,2.11,0,w+.045,h+.046,.14,0x105859);
  printArt([-w/2,2.11+h/2,-.074],[w/2,2.11+h/2,-.074],[w/2,2.11-h/2,-.074],[-w/2,2.11-h/2,-.074],id);frame()
@@ -508,6 +586,8 @@ function actors(s,t){
 // src/core/ride.js
 function startState(){return {z:1,x:0,v:0,crank:0,wheel:0,lean:0,angle:0,dir:1,braking:false,time:0,gate:-1,finish:-1,cruise:false,found:0,tour:false,cam:0}}
 function advance(s,dt,k={}){
+ // The arrival camera can keep moving, but the bicycle stays at the theatre.
+ if(s.finish>=0){s.finish+=dt;return}
  let {dir,z}=s; s.time+=dt;
  if(s.gate<0&&z>=GATE-29)s.gate=0;
  if(s.gate>=0)s.gate+=dt;
@@ -534,7 +614,7 @@ function advance(s,dt,k={}){
  s.x=clamp(lateral,-bound,bound);s.z=next;
  s.wheel+=abs(next-z)/(.35*cos(a+s.angle));if(gas&&!brake)s.crank+=abs(next-z)/(.35*cos(a+s.angle));
  for(let i=0;i<spots.length;i++)if(abs(spots[i][0]-next)<(i===7?2:8))s.found|=1<<i;
- if(next>=END-.4&&s.finish<0&&dir===1){s.z=END;s.finish=0;s.cruise=false;s.v=0}
+ if(next>=END-.4&&s.finish<0&&dir===1){s.z=END;s.finish=0;s.cruise=false;s.v=s.lean=s.angle=0}
  if(s.finish>=0)s.finish+=dt;
 }
 function pose(s,mode='ride',photo={},aspect=1.78){
@@ -547,7 +627,7 @@ function pose(s,mode='ride',photo={},aspect=1.78){
  let q=az+photo.a,d=photo.d;aim=rel(photo.pan,photo.y,photo.forward);
  eye=add(aim,[-sin(q)*d*cos(photo.b),d*sin(photo.b),-cos(q)*d*cos(photo.b)]);eye[1]=max(grade(eye[2])+.38,eye[1]);fov=photo.fov
  }else if(s.finish>=0){
- let u=ease(0,7,s.finish);eye=add(at(END),[-3.5*sin(PI*u),2+u*2.48,-5-u*4.18]);aim=add(at(END),[0,3.39,12]);fov=aspect<1?72:61
+ let u=ease(0,4,s.finish);eye=add(at(END),[-3.5*sin(PI*u),2+u*2.48,-5-u*4.18]);aim=add(at(END),[0,3.39,12]);fov=aspect<1?72:61
  }else if(s.tour){
  let u=1-ease(0,9,t),high=.5+.5*sin(.215*t),river=ease(852,900,z)*(1-ease(989,1046,z));
  eye=rel((1-river)*1.88*sin(.277*t)-river*1.78,2.18+high*2.02+5.1*u,4.72+2*high+4*u);aim=rel(4.4*river,1.31,-4.3);fov=60
@@ -805,13 +885,24 @@ function views(){
  for(let [id,ok] of Object.entries({home:mode==='menu',hud:mode==='ride',veil:!!dialog,photo:mode==='photo',end:mode==='end',touch:touch&&!s.tour,hint:pref.hints&&!touch&&s.time<8&&!s.tour,info:pref.stats,quick:!s.tour,loc:!s.tour})){el(id).hidden=!ok}
  for(let a of ['cam','bell'])button(a).hidden=s.tour;
  if(mode==='end')el('result').textContent=lang('Balcony • Seat 369  /  '+count(s.found)+' of 8 memories','బాల్కనీ • సీటు 369  /  '+count(s.found)+' జ్ఞాపకాలు');
- dirty=true;localize()
+ dirty=true;localize();if(mode==='ride')hud()
 }
 function count(n){return(n&255).toString(2).split('1').length-1}
-function resetKeys(){keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
+// Track the physical input, so releasing W cannot cancel an arrow or a finger.
+const held=new Map();
+function holdInput(id,key){held.set(id,key);keys[key]=true}
+function releaseInput(id){
+ const key=held.get(id);
+ if(!key)return;
+ held.delete(id);
+ keys[key]=Array.from(held.values()).includes(key);
+ if(id.startsWith('p')&&![...held].some(([i,k])=>k===key&&i.startsWith('p')))
+   el('touch').querySelector('[data-key="'+key+'"]').classList.remove('live')
+}
+function resetKeys(){held.clear();keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
 function tell(t,len=2.65){notice=t;noticeUntil=clock+len}
-function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=0;noticeUntil=0;audio.start();views()}
-function pause(){if(mode==='ride'&&!dialog)show('pause')}
+function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
+function pause(){if(mode==='ride'&&!dialog&&s.finish<0)show('pause')}
 function exitPanel(){
  if(dialog){if(backTo&&dialog!=='pause'){show(backTo);return}
  dialog='';resetKeys()}else if(mode==='photo'){s.photograph=false;mode='ride'}
@@ -849,16 +940,27 @@ function show(id){
 }
 function nearby(){return spots.findIndex(a=>abs(a[0]-s.z)<12)}
 function hud(){
- let name=stops[zone(s.z)][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
- el('where').textContent=name;el('distance').textContent=(s.v*3.6).toFixed(0)+' km/h　·　'+Math.ceil(dist)+' m '+(s.dir===1?lang('to show','థియేటర్'):lang('to gate','ఊరు'));
+ let arrived=s.finish>=0;
+ el('hud').classList.toggle('arriving',arrived);
+ const step=zone(s.z);
+ el('stage').textContent=String(step+1).padStart(2,'0')+' / 08';
+ let name=stops[step][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
+ el('where').textContent=name;el('speed').textContent=Math.round(s.v*3.6)+' km/h';
+ el('distance').textContent=Math.ceil(dist)+' m '+(s.dir===1?lang('to theatre','థియేటర్‌కి'):lang('to village','ఊరికి'));
  el('progress').style.width=(s.z/END*100)+'%';
  el('hint').hidden=touch||s.tour||!pref.hints||s.time>=8;
  let visit=button('visit'),i=nearby();visit.hidden=i<0||s.tour||s.finish>=0;
  if(!visit.hidden)visit.textContent=(i===3?'Tea stop':i===6?'River view':'Explore')+(touch?'':' · E');
  button('cruise').classList.toggle('live',s.cruise);
+ button('cruise').setAttribute('aria-pressed',String(s.cruise));
  let wait=s.gate>=0&&s.gate<8.2&&abs(s.z-GATE)<28;
  let msg=wait?lang('Train crossing · Please wait','రైలు వస్తోంది · ఆగండి'):clock<noticeUntil?notice:'';
- if(s.tour||s.finish>=0)msg='';
+ if(wait)msg+=' · '+Math.ceil(8.2-s.gate)+' s';
+ else if(s.dir<0&&s.z<1)msg=lang(touch?'At the gate · Pause → Turn around':'At the gate · U to turn around','ఊరి గేటు · వెనక్కి తిరగండి');
+ else if(!msg&&s.dir>0&&s.z>END-55)msg=lang('Sri Lakshmi Theatre · Straight ahead','శ్రీ లక్ష్మి థియేటర్ · ఎదురుగా');
+ else if(!msg&&touch&&s.z<4&&!s.cruise&&pref.hints)msg=lang('Hold ▲ to pedal or tap Cruise','▲ నొక్కి ఉంచండి లేదా ఆటో నొక్కండి');
+ if(s.tour)msg='';
+ if(arrived)msg=lang('You made it to the first show!','మొదటి ఆటకు చేరుకున్నారు!');
  el('msg').hidden=!msg;el('msg').textContent=msg;
  if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
 }
@@ -870,6 +972,7 @@ function photograph(){
  views()
 }
 function action(a){
+ if(mode==='ride'&&s.finish>=0)return;
  if(a==='play'||a==='restart')ride();
  else if(a==='tour')ride(true);
  else if(a==='home'){mode='menu';dialog='';s=startState();resetKeys();views()}
@@ -881,10 +984,10 @@ function action(a){
  else if(a==='dismiss'){pref.hints=false;save();views()}
  else if(a==='bell')audio.bell();
  else if(a==='pause')pause();
- else if(a==='toggleTour'){s.tour=!s.tour;s.dir=1;s.cruise=false;dialog='';views()}
- else if(a==='cruise'){s.tour=false;s.cruise=!s.cruise;views();tell(s.cruise?'Following the road':'Manual riding')}
- else if(a==='reset'){s.x=0;s.v=s.lean=s.angle=0;s.cruise=false;dialog='';resetKeys();views();tell('Back on the road')}
- else if(a==='turn'||a==='return'){s.dir=a==='return'?-1:-s.dir;s.v=s.angle=s.lean=0;s.tour=false;s.cruise=false;s.finish=-1;if(s.z>END-1)s.z=END-2;dialog='';mode='ride';views();tell(s.dir<0?'Back to Velugupalli':'To the cinema')}
+ else if(a==='toggleTour'){resetKeys();s.tour=!s.tour;s.dir=1;s.cruise=false;dialog='';views()}
+ else if(a==='cruise'){resetKeys();s.tour=false;s.cruise=!s.cruise;views();tell(s.cruise?lang('Following the road','ఆటో ప్రయాణం'):lang('Manual riding','మీరే తొక్కండి'))}
+ else if(a==='reset'){s.x=0;s.v=s.lean=s.angle=0;s.tour=s.cruise=false;dialog='';resetKeys();views();tell('Back on the road')}
+ else if(a==='turn'||a==='return'){resetKeys();s.dir=a==='return'?-1:-s.dir;s.v=s.angle=s.lean=0;s.tour=false;s.cruise=false;s.finish=-1;if(s.z>END-1)s.z=END-2;dialog='';mode='ride';views();tell(s.dir<0?'Back to Velugupalli':'To the cinema')}
  else if(a==='cam'){s.cam=(s.cam+1)%3;tell(['Follow','Handlebar','High view'][s.cam])}
  else if(a==='photo'||a==='look')photograph();
  else if(['in','out','rise','fall','panL','panR','snap'].includes(a)){
@@ -907,8 +1010,8 @@ function bind(){
  document.addEventListener('input',e=>{let a=e.target.dataset.value;if(!a)return;pref[a]=e.target.type==='checkbox'?e.target.checked:Number(e.target.value);if(a==='quality'){adapt=1;resize()}localize();dirty=true;save()});
  for(let b of all('[data-key]')){
  let key=b.dataset.key;
- b.onpointerdown=e=>{e.preventDefault();if(mode!=='ride'||dialog)return;keys[key]=true;s.cruise=false;b.setPointerCapture(e.pointerId);b.classList.add('live')};
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{keys[key]=false;b.classList.remove('live')}
+ b.onpointerdown=e=>{e.preventDefault();if(mode!=='ride'||dialog||s.finish>=0)return;holdInput('p'+e.pointerId,key);s.cruise=false;b.setPointerCapture(e.pointerId);b.classList.add('live')};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>releaseInput('p'+e.pointerId)
  }
  let drag=null;
  canvas.onpointerdown=e=>{if(mode==='photo'){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}};
@@ -920,39 +1023,41 @@ function bind(){
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  let key=e.code;
  if(key==='Escape'){e.preventDefault();if(!e.repeat)action(dialog||mode==='photo'?'back':'pause');return}
+ if(!dialog&&mode==='end'&&!e.repeat&&(key==='KeyR'||key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();ride();return}
  if(dialog||mode==='end'||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName))return;
- if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])keys.up=true}return}
+ if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])holdInput(key,'up')}return}
  if(mode==='photo'){
  if(['KeyP','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
  e.preventDefault();if(key==='KeyP'){if(!e.repeat)exitPanel();return}
  let v=move[key];if(v==='left'||v==='right')photo.pan=clamp(photo.pan+(v==='left'?-.3:.3),-6,6);else photo.forward=clamp(photo.forward+(v==='up'?.4:-.4),-8,8);dirty=true}return
  }
- if(move[key]){e.preventDefault();if(s.tour){s.tour=false;views()}s.cruise=false;keys[move[key]]=true;return}
+ if(move[key]){e.preventDefault();if(e.repeat||s.finish>=0)return;if(s.tour){s.tour=false;views()}s.cruise=false;holdInput(key,move[key]);return}
  let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit'}[key];
  if(a){e.preventDefault();if(!e.repeat)action(a)}
  });
- window.addEventListener('keyup',e=>{if(move[e.code])keys[move[e.code]]=false});
+ window.addEventListener('keyup',e=>{if(move[e.code])releaseInput(e.code)});
  window.addEventListener('blur',()=>{resetKeys();pause()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();audio.update(s,pref,false)}prev=watch=0;frames=0});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){resetKeys();pause();audio.update(s,pref,false)}prev=watch=0;frames=0});
  window.addEventListener('resize',resize);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;el('loading').hidden=false;el('loading').textContent='Graphics paused. Waiting for the browser to restore the view…'});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();resetKeys();pause();ready=false;el('loading').hidden=false;el('loading').textContent='Graphics paused. Waiting for the browser to restore the view…'});
  canvas.addEventListener('webglcontextrestored',()=>{render=gpuRenderer(canvas,tex);ready=true;dirty=true;el('loading').hidden=true})
 }
 function step(dt){
  if(dialog||mode==='end'||mode==='photo')return;
  clock+=dt;
  if(mode!=='ride')return;
- let old=s.found;
+ let old=s.found,arriving=s.finish<0;
  for(let t=dt;t>0;t-=1/60)advance(s,min(1/60,t),keys);
  if(s.found!==old){let i=spots.findIndex((_,j)=>(s.found^old)&1<<j);
  tell(spots[i][1+pref.lang]);pref.visits|=s.found;save()}
- if(s.finish>=9){mode='end';views();resetKeys()}
+ if(arriving&&s.finish>=0){resetKeys();views()}
+ if(s.finish>=4.6){mode='end';views();resetKeys();el('end').querySelector('[data-act=restart]').focus({preventScroll:true})}
 }
 function loop(now){
  if(!ready||document.hidden){requestAnimationFrame(loop);return}
  let idle=!!dialog||mode==='photo'||mode==='end',ms=now-prev;
  if(!dirty&&ms<(idle?155:mode==='menu'?48:software?38:10)){requestAnimationFrame(loop);return}
- let dt=prev?clamp(ms*.001,0,software?.3:.12):0;prev=now;
+ let dt=prev?clamp(ms*.001,0,.30):0;prev=now;
  try{
  step(dt);
  if(!idle||dirty)draw();

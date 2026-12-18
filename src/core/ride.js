@@ -1,5 +1,7 @@
 function startState(){return {z:1,x:0,v:0,crank:0,wheel:0,lean:0,angle:0,dir:1,braking:false,time:0,gate:-1,finish:-1,cruise:false,found:0,tour:false,cam:0}}
 function advance(s,dt,k={}){
+ // The arrival camera can keep moving, but the bicycle stays at the theatre.
+ if(s.finish>=0){s.finish+=dt;return}
  let {dir,z}=s; s.time+=dt;
  if(s.gate<0&&z>=GATE-29)s.gate=0;
  if(s.gate>=0)s.gate+=dt;
@@ -26,7 +28,7 @@ function advance(s,dt,k={}){
  s.x=clamp(lateral,-bound,bound);s.z=next;
  s.wheel+=abs(next-z)/(.35*cos(a+s.angle));if(gas&&!brake)s.crank+=abs(next-z)/(.35*cos(a+s.angle));
  for(let i=0;i<spots.length;i++)if(abs(spots[i][0]-next)<(i===7?2:8))s.found|=1<<i;
- if(next>=END-.4&&s.finish<0&&dir===1){s.z=END;s.finish=0;s.cruise=false;s.v=0}
+ if(next>=END-.4&&s.finish<0&&dir===1){s.z=END;s.finish=0;s.cruise=false;s.v=s.lean=s.angle=0}
  if(s.finish>=0)s.finish+=dt;
 }
 function pose(s,mode='ride',photo={},aspect=1.78){
@@ -39,7 +41,7 @@ function pose(s,mode='ride',photo={},aspect=1.78){
  let q=az+photo.a,d=photo.d;aim=rel(photo.pan,photo.y,photo.forward);
  eye=add(aim,[-sin(q)*d*cos(photo.b),d*sin(photo.b),-cos(q)*d*cos(photo.b)]);eye[1]=max(grade(eye[2])+.38,eye[1]);fov=photo.fov
  }else if(s.finish>=0){
- let u=ease(0,7,s.finish);eye=add(at(END),[-3.5*sin(PI*u),2+u*2.48,-5-u*4.18]);aim=add(at(END),[0,3.39,12]);fov=aspect<1?72:61
+ let u=ease(0,4,s.finish);eye=add(at(END),[-3.5*sin(PI*u),2+u*2.48,-5-u*4.18]);aim=add(at(END),[0,3.39,12]);fov=aspect<1?72:61
  }else if(s.tour){
  let u=1-ease(0,9,t),high=.5+.5*sin(.215*t),river=ease(852,900,z)*(1-ease(989,1046,z));
  eye=rel((1-river)*1.88*sin(.277*t)-river*1.78,2.18+high*2.02+5.1*u,4.72+2*high+4*u);aim=rel(4.4*river,1.31,-4.3);fov=60

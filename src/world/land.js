@@ -27,7 +27,14 @@ function panels(start,end,x1,x2,y,c,k=0){
  let pt=(z,x)=>at(z,x,y);quad(pt(start,x1),pt(start,x2),pt(end,x2),pt(end,x1),c,k)
 }
 function directionBoard(z,side,id,w=2.85,h=1.55){
- frame(at(z,side*4.35),atan2(slope(z),1)-side*.24);
+ // Point the painted face towards the approaching rider.
+ frame(at(z,side*4.35),atan2(slope(z),1)+side*.24);
+ if(id===0||id===1||id>=10){
+  w*=1.09;h*=1.09;
+  // Saffron caps distinguish route markers from the cinema posters.
+  box(0,2.11+h/2+.13,0,w+.22,.13,.18,0xffb839);
+  for(let j of [-1,1])box(j*w*.41,.93,0,.125,.21,.13,0xffbf3c)
+ }
  for(let j of [-1,1]){box(j*w*.41,1.23,0,.104,2.62,.113,0x4b4432);box(j*w*.41,.36,0,.18,.74,.2,cream)}
  box(0,2.11,0,w+.13,h+.13,.12,cream);box(0,2.11,0,w+.045,h+.046,.14,0x105859);
  printArt([-w/2,2.11+h/2,-.074],[w/2,2.11+h/2,-.074],[w/2,2.11-h/2,-.074],[-w/2,2.11-h/2,-.074],id);frame()

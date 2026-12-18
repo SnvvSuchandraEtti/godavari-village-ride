@@ -37,13 +37,24 @@ function views(){
  for(let [id,ok] of Object.entries({home:mode==='menu',hud:mode==='ride',veil:!!dialog,photo:mode==='photo',end:mode==='end',touch:touch&&!s.tour,hint:pref.hints&&!touch&&s.time<8&&!s.tour,info:pref.stats,quick:!s.tour,loc:!s.tour})){el(id).hidden=!ok}
  for(let a of ['cam','bell'])button(a).hidden=s.tour;
  if(mode==='end')el('result').textContent=lang('Balcony • Seat 369  /  '+count(s.found)+' of 8 memories','బాల్కనీ • సీటు 369  /  '+count(s.found)+' జ్ఞాపకాలు');
- dirty=true;localize()
+ dirty=true;localize();if(mode==='ride')hud()
 }
 function count(n){return(n&255).toString(2).split('1').length-1}
-function resetKeys(){keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
+// Track the physical input, so releasing W cannot cancel an arrow or a finger.
+const held=new Map();
+function holdInput(id,key){held.set(id,key);keys[key]=true}
+function releaseInput(id){
+ const key=held.get(id);
+ if(!key)return;
+ held.delete(id);
+ keys[key]=Array.from(held.values()).includes(key);
+ if(id.startsWith('p')&&![...held].some(([i,k])=>k===key&&i.startsWith('p')))
+   el('touch').querySelector('[data-key="'+key+'"]').classList.remove('live')
+}
+function resetKeys(){held.clear();keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
 function tell(t,len=2.65){notice=t;noticeUntil=clock+len}
-function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=0;noticeUntil=0;audio.start();views()}
-function pause(){if(mode==='ride'&&!dialog)show('pause')}
+function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
+function pause(){if(mode==='ride'&&!dialog&&s.finish<0)show('pause')}
 function exitPanel(){
  if(dialog){if(backTo&&dialog!=='pause'){show(backTo);return}
  dialog='';resetKeys()}else if(mode==='photo'){s.photograph=false;mode='ride'}
@@ -81,16 +92,27 @@ function show(id){
 }
 function nearby(){return spots.findIndex(a=>abs(a[0]-s.z)<12)}
 function hud(){
- let name=stops[zone(s.z)][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
- el('where').textContent=name;el('distance').textContent=(s.v*3.6).toFixed(0)+' km/h　·　'+Math.ceil(dist)+' m '+(s.dir===1?lang('to show','థియేటర్'):lang('to gate','ఊరు'));
+ let arrived=s.finish>=0;
+ el('hud').classList.toggle('arriving',arrived);
+ const step=zone(s.z);
+ el('stage').textContent=String(step+1).padStart(2,'0')+' / 08';
+ let name=stops[step][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
+ el('where').textContent=name;el('speed').textContent=Math.round(s.v*3.6)+' km/h';
+ el('distance').textContent=Math.ceil(dist)+' m '+(s.dir===1?lang('to theatre','థియేటర్‌కి'):lang('to village','ఊరికి'));
  el('progress').style.width=(s.z/END*100)+'%';
  el('hint').hidden=touch||s.tour||!pref.hints||s.time>=8;
  let visit=button('visit'),i=nearby();visit.hidden=i<0||s.tour||s.finish>=0;
  if(!visit.hidden)visit.textContent=(i===3?'Tea stop':i===6?'River view':'Explore')+(touch?'':' · E');
  button('cruise').classList.toggle('live',s.cruise);
+ button('cruise').setAttribute('aria-pressed',String(s.cruise));
  let wait=s.gate>=0&&s.gate<8.2&&abs(s.z-GATE)<28;
  let msg=wait?lang('Train crossing · Please wait','రైలు వస్తోంది · ఆగండి'):clock<noticeUntil?notice:'';
- if(s.tour||s.finish>=0)msg='';
+ if(wait)msg+=' · '+Math.ceil(8.2-s.gate)+' s';
+ else if(s.dir<0&&s.z<1)msg=lang(touch?'At the gate · Pause → Turn around':'At the gate · U to turn around','ఊరి గేటు · వెనక్కి తిరగండి');
+ else if(!msg&&s.dir>0&&s.z>END-55)msg=lang('Sri Lakshmi Theatre · Straight ahead','శ్రీ లక్ష్మి థియేటర్ · ఎదురుగా');
+ else if(!msg&&touch&&s.z<4&&!s.cruise&&pref.hints)msg=lang('Hold ▲ to pedal or tap Cruise','▲ నొక్కి ఉంచండి లేదా ఆటో నొక్కండి');
+ if(s.tour)msg='';
+ if(arrived)msg=lang('You made it to the first show!','మొదటి ఆటకు చేరుకున్నారు!');
  el('msg').hidden=!msg;el('msg').textContent=msg;
  if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
 }
@@ -102,6 +124,7 @@ function photograph(){
  views()
 }
 function action(a){
+ if(mode==='ride'&&s.finish>=0)return;
  if(a==='play'||a==='restart')ride();
  else if(a==='tour')ride(true);
  else if(a==='home'){mode='menu';dialog='';s=startState();resetKeys();views()}
@@ -113,10 +136,10 @@ function action(a){
  else if(a==='dismiss'){pref.hints=false;save();views()}
  else if(a==='bell')audio.bell();
  else if(a==='pause')pause();
- else if(a==='toggleTour'){s.tour=!s.tour;s.dir=1;s.cruise=false;dialog='';views()}
- else if(a==='cruise'){s.tour=false;s.cruise=!s.cruise;views();tell(s.cruise?'Following the road':'Manual riding')}
- else if(a==='reset'){s.x=0;s.v=s.lean=s.angle=0;s.cruise=false;dialog='';resetKeys();views();tell('Back on the road')}
- else if(a==='turn'||a==='return'){s.dir=a==='return'?-1:-s.dir;s.v=s.angle=s.lean=0;s.tour=false;s.cruise=false;s.finish=-1;if(s.z>END-1)s.z=END-2;dialog='';mode='ride';views();tell(s.dir<0?'Back to Velugupalli':'To the cinema')}
+ else if(a==='toggleTour'){resetKeys();s.tour=!s.tour;s.dir=1;s.cruise=false;dialog='';views()}
+ else if(a==='cruise'){resetKeys();s.tour=false;s.cruise=!s.cruise;views();tell(s.cruise?lang('Following the road','ఆటో ప్రయాణం'):lang('Manual riding','మీరే తొక్కండి'))}
+ else if(a==='reset'){s.x=0;s.v=s.lean=s.angle=0;s.tour=s.cruise=false;dialog='';resetKeys();views();tell('Back on the road')}
+ else if(a==='turn'||a==='return'){resetKeys();s.dir=a==='return'?-1:-s.dir;s.v=s.angle=s.lean=0;s.tour=false;s.cruise=false;s.finish=-1;if(s.z>END-1)s.z=END-2;dialog='';mode='ride';views();tell(s.dir<0?'Back to Velugupalli':'To the cinema')}
  else if(a==='cam'){s.cam=(s.cam+1)%3;tell(['Follow','Handlebar','High view'][s.cam])}
  else if(a==='photo'||a==='look')photograph();
  else if(['in','out','rise','fall','panL','panR','snap'].includes(a)){

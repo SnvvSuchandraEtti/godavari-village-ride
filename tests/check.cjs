@@ -17,6 +17,11 @@ function check(){
  }
  assert(q.found===255&&held&&q.finish>=0)
  console.log(tour?'tour':'cruise',q.time.toFixed(2),'s')
+ // A held pedal or steering input must not disturb the final camera.
+ const parked=[q.z,q.x,q.angle,q.lean,q.wheel,q.crank]
+ for(let i=0;i<270;i++)advance(q,1/60,{up:true,left:true})
+ assert.deepEqual([q.z,q.x,q.angle,q.lean,q.wheel,q.crank],parked)
+ assert.equal(q.v,0)
  q.dir=-1;q.finish=-1;q.z=END-2;q.cruise=true;q.tour=false
  for(let i=0;i<60*240;i++)advance(q,1/60)
  assert.equal(q.z,0)

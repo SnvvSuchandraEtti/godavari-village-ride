@@ -9,8 +9,8 @@ function bind(){
  document.addEventListener('input',e=>{let a=e.target.dataset.value;if(!a)return;pref[a]=e.target.type==='checkbox'?e.target.checked:Number(e.target.value);if(a==='quality'){adapt=1;resize()}localize();dirty=true;save()});
  for(let b of all('[data-key]')){
  let key=b.dataset.key;
- b.onpointerdown=e=>{e.preventDefault();if(mode!=='ride'||dialog)return;keys[key]=true;s.cruise=false;b.setPointerCapture(e.pointerId);b.classList.add('live')};
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{keys[key]=false;b.classList.remove('live')}
+ b.onpointerdown=e=>{e.preventDefault();if(mode!=='ride'||dialog||s.finish>=0)return;holdInput('p'+e.pointerId,key);s.cruise=false;b.setPointerCapture(e.pointerId);b.classList.add('live')};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>releaseInput('p'+e.pointerId)
  }
  let drag=null;
  canvas.onpointerdown=e=>{if(mode==='photo'){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}};
@@ -22,39 +22,41 @@ function bind(){
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  let key=e.code;
  if(key==='Escape'){e.preventDefault();if(!e.repeat)action(dialog||mode==='photo'?'back':'pause');return}
+ if(!dialog&&mode==='end'&&!e.repeat&&(key==='KeyR'||key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();ride();return}
  if(dialog||mode==='end'||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName))return;
- if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])keys.up=true}return}
+ if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])holdInput(key,'up')}return}
  if(mode==='photo'){
  if(['KeyP','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
  e.preventDefault();if(key==='KeyP'){if(!e.repeat)exitPanel();return}
  let v=move[key];if(v==='left'||v==='right')photo.pan=clamp(photo.pan+(v==='left'?-.3:.3),-6,6);else photo.forward=clamp(photo.forward+(v==='up'?.4:-.4),-8,8);dirty=true}return
  }
- if(move[key]){e.preventDefault();if(s.tour){s.tour=false;views()}s.cruise=false;keys[move[key]]=true;return}
+ if(move[key]){e.preventDefault();if(e.repeat||s.finish>=0)return;if(s.tour){s.tour=false;views()}s.cruise=false;holdInput(key,move[key]);return}
  let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit'}[key];
  if(a){e.preventDefault();if(!e.repeat)action(a)}
  });
- window.addEventListener('keyup',e=>{if(move[e.code])keys[move[e.code]]=false});
+ window.addEventListener('keyup',e=>{if(move[e.code])releaseInput(e.code)});
  window.addEventListener('blur',()=>{resetKeys();pause()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();audio.update(s,pref,false)}prev=watch=0;frames=0});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){resetKeys();pause();audio.update(s,pref,false)}prev=watch=0;frames=0});
  window.addEventListener('resize',resize);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;el('loading').hidden=false;el('loading').textContent='Graphics paused. Waiting for the browser to restore the view…'});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();resetKeys();pause();ready=false;el('loading').hidden=false;el('loading').textContent='Graphics paused. Waiting for the browser to restore the view…'});
  canvas.addEventListener('webglcontextrestored',()=>{render=gpuRenderer(canvas,tex);ready=true;dirty=true;el('loading').hidden=true})
 }
 function step(dt){
  if(dialog||mode==='end'||mode==='photo')return;
  clock+=dt;
  if(mode!=='ride')return;
- let old=s.found;
+ let old=s.found,arriving=s.finish<0;
  for(let t=dt;t>0;t-=1/60)advance(s,min(1/60,t),keys);
  if(s.found!==old){let i=spots.findIndex((_,j)=>(s.found^old)&1<<j);
  tell(spots[i][1+pref.lang]);pref.visits|=s.found;save()}
- if(s.finish>=9){mode='end';views();resetKeys()}
+ if(arriving&&s.finish>=0){resetKeys();views()}
+ if(s.finish>=4.6){mode='end';views();resetKeys();el('end').querySelector('[data-act=restart]').focus({preventScroll:true})}
 }
 function loop(now){
  if(!ready||document.hidden){requestAnimationFrame(loop);return}
  let idle=!!dialog||mode==='photo'||mode==='end',ms=now-prev;
  if(!dirty&&ms<(idle?155:mode==='menu'?48:software?38:10)){requestAnimationFrame(loop);return}
- let dt=prev?clamp(ms*.001,0,software?.3:.12):0;prev=now;
+ let dt=prev?clamp(ms*.001,0,.30):0;prev=now;
  try{
  step(dt);
  if(!idle||dirty)draw();

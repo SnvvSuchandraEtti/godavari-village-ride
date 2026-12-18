@@ -26,3 +26,73 @@ h1,h2,p{margin:0}h1{font:normal clamp(48px,9vw,157px)/1 Georgia,serif;letter-spa
   .controls-help .item { gap: 10px; }
   .controls-help .item span:last-child { white-space: nowrap; font-weight: 600; }
 }
+
+/* The theatre ticket and the eight stretches of road. */
+.goal{font-size:clamp(14px,1.15vw,18px);font-weight:500;margin-top:1.55em;color:#fff5d9;text-shadow:0 1px 5px #072416}
+#home .actions{margin-top:1.45em}
+#loc{min-width:240px;background:#0e2c26f2;border:1px solid #fff1bb40;box-shadow:0 4px 16px #132b2126}
+.routeLine{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#stage,.stats{font-variant-numeric:tabular-nums;color:#ffda8a;font-size:13px;font-weight:600}
+#stage{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+#speed{color:#fff9e6;white-space:nowrap}
+#track{height:5px;border-radius:6px;overflow:hidden}
+#progress{background:#ffca62;border-radius:inherit}
+#msg{background:#112c26ed;color:#fff0bf;border:1px solid #ffdd8944;font-weight:600}
+#hud.arriving>*:not(#msg){display:none}
+#hud.arriving #msg{top:8%;font:20px Georgia,serif}
+#touch button,#quick button,.round{background-color:#102d27e8;box-shadow:0 2px 8px #0a211626}
+#touch #gas,#quick .live,#end button[data-act=restart]{background:#ffce70;color:#1d3326}
+#touch button.live,#touch #gas.live{color:#192c22;background:#fff4ce;box-shadow:0 0 0 3px #ffbf50}
+#touch button span{display:block;font-size:11px;line-height:1.15}
+#touch svg{stroke-width:2.45}
+#touch button[data-key=down]{height:60px}
+#touch .row{flex-wrap:nowrap}
+#end button:focus-visible,button:focus-visible{outline:3px solid #e08832;outline-offset:3px}
+#end #result{font-weight:600}
+#end button[data-act=restart]{border-color:#a55c18}
+#hud .bar .row{justify-content:flex-end}
+#hud .bar{gap:8px}
+@media(max-width:740px),(max-height:500px){
+ #loc{min-width:182px;padding:8px 11px}
+ #stage{font-size:10px}.stats{font-size:11px}
+ .routeLine{gap:8px}#track{margin-top:6px}
+ #home .goal{font-size:13px;margin-top:12px;max-width:310px}
+ #home .actions{margin-top:12px}
+ #hud .round{width:42px;height:42px}
+}
+@media(max-width:430px){
+ #hud .bar .row{display:grid;grid-template-columns:repeat(2,42px)}
+ #loc{flex:1;max-width:230px;min-width:0}
+ #msg{top:max(118px,21%)}
+ #hud .bar .row button:last-child{grid-column:2}
+ #where{line-height:1.2}
+}
+@media(max-aspect-ratio:4/5){
+ #home{background:linear-gradient(#10271fca,#10271f99 32%,transparent 51%,transparent 68%,#0f231ee3 98%)}
+ #home .goal{margin:10px auto 0;padding:0 16px;text-wrap:balance}
+ #title h1{font-size:min(16vw,10vh)}
+ #home .actions{padding:0 8px;gap:8px;bottom:max(13%,74px)}
+ #home .actions button{min-height:44px}
+ #home .foot button{min-height:38px}
+}
+@media(max-width:365px){
+ #home .actions button{font-size:12px;padding:.6em .83em}
+ #home .foot .row{gap:2px}
+ .stats{font-size:10.5px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #home .goal{font-size:12px;margin-top:7px;max-width:275px}
+ #home .actions{margin-top:10px}
+ #title h1{font-size:min(10vw,15vh)}
+ #msg{top:var(--edge);max-width:33%;padding:7px 10px;font-size:11px}
+ .touch #quick{bottom:calc(var(--edge) + 81px)}
+}
+@media(max-height:420px) and (max-width:680px) and (orientation:landscape){
+ #msg{top:25%;max-width:45%}
+}
+@media(min-width:741px) and (max-width:1020px){#hint{bottom:calc(var(--edge) + 56px)}}
+@media(pointer:coarse){
+ #quick{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + clamp(84px,14vmin,124px))}
+ #touch,#hud,#home{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+ #hud,#home{padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right));padding-top:max(var(--edge),env(safe-area-inset-top))}
+}
