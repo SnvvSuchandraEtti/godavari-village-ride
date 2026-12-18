@@ -4,5 +4,5 @@ const art='data:image/png;base64,'+fs.readFileSync('public/signs.png').toString(
 const script="(function(){\n'use strict';\nconst ART='"+art+"';\n"+source(paths)+"\n})();"
 new Function(script)
 const html=read('src/template.html').replace('__STYLE__',()=>read('src/ui/ride.css')).replace('__CODE__',()=>script)
-fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html)
-console.log('Built dist/index.html',Buffer.byteLength(html),'bytes')
+fs.mkdirSync('preview',{recursive:true});fs.writeFileSync('preview/index.html',html)
+console.log('Built preview/index.html',Buffer.byteLength(html),'bytes')

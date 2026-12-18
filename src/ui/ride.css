@@ -96,3 +96,28 @@ h1,h2,p{margin:0}h1{font:normal clamp(48px,9vw,157px)/1 Georgia,serif;letter-spa
  #touch,#hud,#home{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
  #hud,#home{padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right));padding-top:max(var(--edge),env(safe-area-inset-top))}
 }
+
+.roam #track,.clear #hud>*:not(#touch){display:none}
+.roam #loc{min-width:186px;border-radius:16px;padding:10px 15px}
+.roam #quick{gap:6px}
+.roam #quick button{min-height:42px;padding:.6em 1.1em}
+.roam #quick [data-act=safe]{color:#ffdb8e}
+.roam #msg{top:12%;font-size:14px}
+@media(max-width:740px),(max-height:500px){
+ .roam #loc{min-width:0;padding:8px 11px}
+ .roam #quick button{font-size:13px;padding:7px 12px}
+ .roam #msg{top:24%;font-size:12px}
+ #home .foot .row{gap:1px}
+ #home .foot button{padding-inline:.47em;font-size:12px}
+}
+@media(max-width:380px){
+ #home .foot button{padding-inline:.33em;font-size:11px}
+}
+@media(max-height:430px) and (min-width:660px){
+ .roam #quick{left:50%;bottom:var(--edge);transform:translateX(-50%);right:auto;flex-wrap:nowrap}
+ .roam #msg{top:var(--edge);max-width:35%}
+}
+
+#quick button:hover,#touch button:hover,.round:hover{color:#fff8e6}
+#quick button:focus-visible{color:#fff4d7}
+#quick button.live:hover,#touch button.live:hover,#touch #gas:hover{color:#192c22}

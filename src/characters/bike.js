@@ -1,9 +1,13 @@
 function ring(x,y,z,R,w,color,n=26){
  let p;for(let i=0;i<=n;i++){let a=i*TAU/n,q=[x,y+R*cos(a),z+R*sin(a)];if(i)rod(p,q,w,color,5);p=q}
 }
+function fitBike(s,height){
+ let dx=.53*sin(s.heading),dz=.53*cos(s.heading),y0=ground(s.x-dx,s.z-dz),y1=ground(s.x+dx,s.z+dz);
+ frame([s.x,(y0+y1)/2+height,s.z],s.heading,height===.017?s.lean:0,atan2(y1-y0,1.06))
+}
 function rider(s,t,first=false){
  const {z,x,v,wheel,lean,dir}=s,bx=road(z)+x;
- frame(at(z,x,.017),atan2(slope(z),1)+(dir<0?PI:0)+s.angle,lean,atan2((grade(z+.5)-grade(z-.5))*dir,1));
+ if(s.explore)fitBike(s,.017);else frame(at(z,x,.017),atan2(slope(z),1)+(dir<0?PI:0)+s.angle,lean,atan2((grade(z+.5)-grade(z-.5))*dir,1));
  const paint=0x049292,rubber=0x22202a,steel=0xc5c8b3,skin=0x99512f,hair=0x261c26,shirt=0xd74427,denim=0x223751;
  const hub=[0,.327,0],head=[0,.88,.365],seat=[0,1,-.17];
  for(let Z of [-.53,.53]){
@@ -65,5 +69,5 @@ function rider(s,t,first=false){
  frame()
 }
 function bikeShadow(s){
- let {x,z}=s;frame(at(z,x,.022),atan2(slope(z),1),0,grade(z+.5)-grade(z-.5));disc(-.32,0,-.22,.398,.97,0x936644,14,0,.23);disc(-.09,.004,0,.19,.772,0x705440);frame()
+ let {x,z}=s;if(s.explore)fitBike(s,.028);else frame(at(z,x,.022),atan2(slope(z),1),0,grade(z+.5)-grade(z-.5));disc(-.32,0,-.22,.398,.97,0x936644,14,0,.23);disc(-.09,.004,0,.19,.772,0x705440);frame()
 }

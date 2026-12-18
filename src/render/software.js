@@ -31,7 +31,7 @@ function raster(items,camera,time,P,w,h,tex,out){
  for(let ar of items)for(let i=0;i<ar.length;i+=27){
  k=ar[i+6];let depth=0,cut=false;
  for(let m=0;m<3;m++){let j=i+m*9;
- let x=ar[j]-(k>=7?0:eye[0]),y=ar[j+1]-(k>=7?0:eye[1]),z=ar[j+2]-(k>=7?0:eye[2]);
+ let x=ar[j]-((k===7||k===8)?0:eye[0]),y=ar[j+1]-((k===7||k===8)?0:eye[1]),z=ar[j+2]-((k===7||k===8)?0:eye[2]);
  if(k===2||k===3)x+=sin(time*1.94+ar[j+2]*.94+ar[j]*.39)*sin(ar[j+1]*1.7)*(k===2?.064:.086);
  let d=x*f[0]+y*f[1]+z*f[2];
  if(d<.045){cut=true;break}

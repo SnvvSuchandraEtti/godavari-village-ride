@@ -9,13 +9,13 @@ const icons={
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
 let canvas=el('screen');const touch='ontouchstart' in window||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
 let s=startState(),mode='menu',keys={},dialog='',backTo='',photo={},notice='',noticeUntil=0,clock=0,prev=0,frames=0,watch=0,fps=0,adapt=1,slow=0,triangles=0,draws=0,stored=true,dirty=true,ready=false;
-const pref={lang:0,quality:touch?0:1,light:1,vol:.6,mute:false,music:true,amb:true,visits:0,photos:0,stats:false,hints:true};
+const pref={lang:0,quality:touch?0:1,light:1,vol:.6,mute:false,music:true,amb:true,visits:0,photos:0,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,stats:false,hints:true};
 try{let data=JSON.parse(localStorage.getItem('369.godavari.1')||'{}');for(let k of Object.keys(pref))if(typeof data[k]===typeof pref[k])pref[k]=data[k]}catch{stored=false}
 for(let k of ['quality','light','lang'])pref[k]=floor(clamp(pref[k],0,k==='lang'?1:2));
 pref.vol=clamp(pref.vol);
 function save(){try{localStorage.setItem('369.godavari.1',JSON.stringify(pref))}catch{stored=false}}
 const lang=(en,te)=>pref.lang?te:en;
-const audio=soundscape(),itemsFor=sceneStream();let render,tex,soft,software=false;
+const audio=soundscape(),itemsFor=sceneStream();let district,render,tex,soft,software=false;
 function resize(){
  let ratio=software?min(1,560/innerWidth,360/innerHeight):min(devicePixelRatio||1,[.85,1.1,1.5][pref.quality])*adapt;
  let maxW=[1024,1536,2048][pref.quality],limit=maxW/max(innerWidth,innerHeight);
@@ -23,17 +23,21 @@ function resize(){
  canvas.width=max(1,Math.round(innerWidth*ratio));canvas.height=max(1,Math.round(innerHeight*ratio));dirty=true
 }
 function draw(state=s,phase=mode,T=clock){
- let c=pose(state,phase,photo,canvas.width/canvas.height),q=software?0:pref.quality,list=itemsFor(state,T,q,c);
+ let c=(state.explore?districtPose:pose)(state,phase,photo,canvas.width/canvas.height),q=software?0:pref.quality;
+ let list=state.explore?(district??=deltaStream())(state,T,q,c):itemsFor(state,T,q,c);
  triangles=list.reduce((n,b)=>n+b.length/27,0);draws=list.length+1;
- render(list,c,T,palettes[pref.light],q);dirty=false
+ render(list,c,T,state.explore?deltaPalette:palettes[pref.light],q);dirty=false
 }
 function localize(){
  document.documentElement.lang=pref.lang?'te':'en';
  all('[data-en]').forEach(e=>e.textContent=lang(e.dataset.en,e.dataset.te));button('lang').textContent=lang('తెలుగు','English');
  for(let e of all('[data-act="mute"]'))e.innerHTML=icon(pref.mute?'mute':'on');
- button('cruise').textContent=lang('Cruise','ఆటో');
+ button('cruise').textContent=s.explore?lang('Turn','వెనక్కి'):lang('Cruise','ఆటో');
 }
 function views(){
+ document.body.classList.toggle('roam',!!s.explore);
+ document.body.classList.toggle('clear',!!s.hiddenHUD&&!dialog&&mode==='ride');
+ button('safe').hidden=!s.explore;el('freeHint').hidden=!s.explore;el('roadHint').hidden=!!s.explore;
  for(let [id,ok] of Object.entries({home:mode==='menu',hud:mode==='ride',veil:!!dialog,photo:mode==='photo',end:mode==='end',touch:touch&&!s.tour,hint:pref.hints&&!touch&&s.time<8&&!s.tour,info:pref.stats,quick:!s.tour,loc:!s.tour})){el(id).hidden=!ok}
  for(let a of ['cam','bell'])button(a).hidden=s.tour;
  if(mode==='end')el('result').textContent=lang('Balcony • Seat 369  /  '+count(s.found)+' of 8 memories','బాల్కనీ • సీటు 369  /  '+count(s.found)+' జ్ఞాపకాలు');
@@ -53,7 +57,7 @@ function releaseInput(id){
 }
 function resetKeys(){held.clear();keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
 function tell(t,len=2.65){notice=t;noticeUntil=clock+len}
-function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
+function ride(tour=false,free=false){resetKeys();s=free?districtState():startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
 function pause(){if(mode==='ride'&&!dialog&&s.finish<0)show('pause')}
 function exitPanel(){
  if(dialog){if(backTo&&dialog!=='pause'){show(backTo);return}
@@ -69,14 +73,20 @@ function input(key,label,opts){
 function show(id){
  resetKeys();backTo=dialog==='pause'?'pause':'';dialog=id;let title='',body='';
  if(id==='pause'){
- title=lang('Ride paused','విరామం');body=wrap(btn('resume',lang('Resume','కొనసాగించండి'),'primary'),btn('turn','Turn around'),btn('reset','Back to road'))+
+ title=lang('Ride paused','విరామం');body=wrap(btn('resume',lang('Resume','కొనసాగించండి'),'primary'),btn('turn','Turn around'),btn('reset',s.explore?'Safe ground':'Back to road'))+
  wrap(btn('settings','Settings'),btn('controls','Controls'),btn('journal','Journal'))+
- wrap(btn('toggleTour',s.tour?'Ride myself':'Tour from here'),btn('restart','Restart'),btn('home','Title screen'))+wrap(btn('full','Fullscreen'))
+ wrap(s.explore?btn('hide',s.hiddenHUD?'Show HUD':'Hide HUD'):btn('toggleTour',s.tour?'Ride myself':'Tour from here'),btn('restart','Restart'),btn('home','Title screen'))+wrap(btn('full','Fullscreen'))
  }else if(id==='controls'){
- title='On the road';body=[['Pedal / brake','W S · ↑ ↓'],['Steer','A D · ← →'],['Follow the road','Space'],['Camera / photo','C / P'],['Bell / mute','B / M'],['Turn around / centre bike','U / R'],['Visit / journal','E / N'],['Tour / pause','J / Esc']].map(x=>row(...x)).join('')+'<p>The bike follows the bends. Steer across the lane and onto the shoulders. Stop near a landmark to look around. On touch screens, hold the arrow buttons or tap Cruise.</p>'
+ title='Controls';body='<p>Explore · Pedal anywhere. Hold the brake to reverse, or tap Turn. Reset returns you to the village. H hides the display. Press H or tap the scene to restore it.</p><p>Theatre Ride · Cruise follows the lane to the cinema.</p>'+[['Pedal / brake','W S · ↑ ↓'],['Steer','A D · ← →'],['Cruise / turn in Explore','Space'],['Camera / photo','C / P'],['Bell / mute','B / M'],['Turn around / centre bike','U / R'],['Visit / journal','E / N'],['Tour / pause','J / Esc']].map(x=>row(...x)).join('')
  }else if(id==='settings'){
  title=lang('Ride settings','సెట్టింగులు');
- body=input('quality','Graphics',['Low','Medium','High'])+input('light','Time of day',['Morning','Golden hour','Evening'])+input('vol','Volume')+input('music','Music')+input('amb','Ambience')+input('mute','Mute all')+input('lang','Language',['English','తెలుగు'])+input('stats','Show frame rate')+input('hints','Start hints')+'<small>'+(software?'Software preview · Use a WebGL 2 browser for smoother riding.':'WebGL 2 · Resolution adjusts to sustain motion.')+'</small>'
+ body=input('quality','Graphics',['Low','Medium','High'])+input('calm','Reduced camera motion')+(s.explore?'':input('light','Theatre light',['Morning','Golden hour','Evening']))+input('vol','Volume')+input('music','Music')+input('amb','Ambience')+input('mute','Mute all')+input('lang','Language',['English','తెలుగు'])+input('stats','Show frame rate')+input('hints','Start hints')+'<small>'+(software?'Software preview · Use a WebGL 2 browser for smoother riding.':'WebGL 2 · Resolution adjusts to sustain motion.')+'</small>'
+ }else if(id==='journal'&&s.explore){
+ title=count(s.found)+' / 4 · '+lang('Village stops','ప్రదేశాలు');
+ body=finds.map((a,i)=>row(a[2+pref.lang],s.found>>i&1?'✓':'…')).join('')+'<p>Each new outing starts a fresh journal.</p>'
+ }else if(id==='visit'&&s.explore){
+ let a=finds[nearby()];if(!a){dialog='';views();return}
+ title=a[2+pref.lang];body='<p>'+a[4]+'</p>'+wrap(btn('look','Look around','primary'),btn('resume','Keep riding'))
  }else if(id==='journal'){
  title=count(pref.visits)+' / 8 '+lang('memories','జ్ఞాపకాలు');
  body=spots.map((a,i)=>row((pref.visits>>i&1?'✓　':'·　')+a[pref.lang+1],a[0]+' m')).join('')+'<p>'+pref.photos+' photos taken</p><small>'+(stored?'Progress stays on this browser.':'Browser storage unavailable. Progress lasts until you close this view.')+'</small>'
@@ -90,10 +100,11 @@ function show(id){
  el('panel').innerHTML='<h2>'+title+'</h2>'+body;
  el('panel').parentElement.scrollTop=0;views()
 }
-function nearby(){return spots.findIndex(a=>abs(a[0]-s.z)<12)}
+function nearby(){return s.explore?finds.findIndex(([x,z])=>hypot(s.x-x,s.z-z)<6):spots.findIndex(a=>abs(a[0]-s.z)<12)}
 function hud(){
  let arrived=s.finish>=0;
  el('hud').classList.toggle('arriving',arrived);
+ if(s.explore){freeHud();return}
  const step=zone(s.z);
  el('stage').textContent=String(step+1).padStart(2,'0')+' / 08';
  let name=stops[step][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
@@ -116,6 +127,19 @@ function hud(){
  el('msg').hidden=!msg;el('msg').textContent=msg;
  if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
 }
+function freeHud(){
+ let n=count(s.found),i=nearby(),v=button('visit');
+ el('where').textContent=i>=0?finds[i][2+pref.lang]:place(s.x,s.z);
+ el('stage').textContent=n+' / 4';
+ el('distance').textContent=Math.round(s.metres)+' m';
+ el('speed').textContent=(s.v<0?'R ':'')+Math.round(abs(s.v)*3.6)+' km/h';
+ el('hint').hidden=touch||!pref.hints||s.time>=8;
+ v.hidden=i<0;v.textContent=lang('Visit','చూడండి')+(touch?'':' · E');
+ button('cruise').classList.remove('live');button('cruise').removeAttribute('aria-pressed');
+ let msg=s.impact?(bank(s.x,s.z)<2?'Riverbank · Turn or reverse':'Blocked · Turn or reverse'):clock<noticeUntil?notice:touch&&pref.hints&&s.time<4?'Hold Brake to reverse':'';
+ el('msg').hidden=!msg;el('msg').textContent=msg;
+ if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
+}
 function photograph(){
  if(mode==='photo'){exitPanel();return}
  if(mode!=='ride')return;dialog='';mode='photo';s.photograph=true;resetKeys();
@@ -125,7 +149,20 @@ function photograph(){
 }
 function action(a){
  if(mode==='ride'&&s.finish>=0)return;
- if(a==='play'||a==='restart')ride();
+ if(a==='explore'||a==='restart'&&s.explore)ride(false,true);
+ else if(a==='play'||a==='restart')ride();
+ else if(s.explore&&a==='toggleTour')return;
+ else if(a==='hide'){if(s.explore){s.hiddenHUD=!s.hiddenHUD;dialog='';resetKeys();views()}}
+ else if(s.explore&&(a==='reset'||a==='safe')){
+  let {metres,found,time}=s;s={...districtState(),metres,found,time};
+  resetKeys();dialog='';views();tell('Velugupalli · Safe ground')
+ }
+ else if(s.explore&&(a==='turn'||a==='cruise')){
+  s.heading+=PI;if(pref.calm)s.follow=s.heading;s.yawRate=s.v=s.lean=s.reverse=0;
+  resetKeys();dialog='';views()
+ }
+ else if(s.explore&&a==='cam'){s.cam=1-s.cam;tell(s.cam?'High view':'Follow')}
+
  else if(a==='tour')ride(true);
  else if(a==='home'){mode='menu';dialog='';s=startState();resetKeys();views()}
  else if(a==='back')exitPanel();

@@ -3,6 +3,7 @@ function bind(){
  for(let name of ['settings','cam','photo','bell','pause'])button(name).innerHTML=icon(name);
  document.body.classList.toggle('touch',touch);
  document.addEventListener('click',e=>{
+ if(s.hiddenHUD&&e.target===canvas&&mode==='ride'&&!dialog){action('hide');return}
  let b=e.target.closest('button[data-act]');if(b){b.blur();action(b.dataset.act)}
  else if(e.target===el('veil'))exitPanel()
  });
@@ -24,14 +25,14 @@ function bind(){
  if(key==='Escape'){e.preventDefault();if(!e.repeat)action(dialog||mode==='photo'?'back':'pause');return}
  if(!dialog&&mode==='end'&&!e.repeat&&(key==='KeyR'||key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();ride();return}
  if(dialog||mode==='end'||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName))return;
- if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])holdInput(key,'up')}return}
+ if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ',key!=='KeyJ');if(move[key])holdInput(key,'up')}return}
  if(mode==='photo'){
  if(['KeyP','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
  e.preventDefault();if(key==='KeyP'){if(!e.repeat)exitPanel();return}
  let v=move[key];if(v==='left'||v==='right')photo.pan=clamp(photo.pan+(v==='left'?-.3:.3),-6,6);else photo.forward=clamp(photo.forward+(v==='up'?.4:-.4),-8,8);dirty=true}return
  }
  if(move[key]){e.preventDefault();if(e.repeat||s.finish>=0)return;if(s.tour){s.tour=false;views()}s.cruise=false;holdInput(key,move[key]);return}
- let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit'}[key];
+ let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit',KeyH:'hide'}[key];
  if(a){e.preventDefault();if(!e.repeat)action(a)}
  });
  window.addEventListener('keyup',e=>{if(move[e.code])releaseInput(e.code)});
@@ -46,9 +47,10 @@ function step(dt){
  clock+=dt;
  if(mode!=='ride')return;
  let old=s.found,arriving=s.finish<0;
- for(let t=dt;t>0;t-=1/60)advance(s,min(1/60,t),keys);
- if(s.found!==old){let i=spots.findIndex((_,j)=>(s.found^old)&1<<j);
- tell(spots[i][1+pref.lang]);pref.visits|=s.found;save()}
+ if(s.explore)s.calm=pref.calm;
+ for(let t=dt;t>0;t-=1/60)(s.explore?rideDistrict:advance)(s,min(1/60,t),keys);
+ if(s.found!==old){let places=s.explore?finds:spots,i=places.findIndex((_,j)=>(s.found^old)&1<<j);
+ tell(places[i][(s.explore?2:1)+pref.lang]);if(!s.explore)pref.visits|=s.found;save()}
  if(arriving&&s.finish>=0){resetKeys();views()}
  if(s.finish>=4.6){mode='end';views();resetKeys();el('end').querySelector('[data-act=restart]').focus({preventScroll:true})}
 }

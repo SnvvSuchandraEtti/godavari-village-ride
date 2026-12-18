@@ -16,9 +16,9 @@ function muggu(x,y,z){
  disc(x+cos(a)*.495,y+.009,z+sin(a)*.495,.055,.055,j%2?saffron:rust,6)}
  disc(x,y+.017,z,.137,.14,saffron)
 }
-function home(z,side,id){
- let col=pick([0xf8d890,0xd5936c,0x91c7ba,0xf2c7b4,0xbfd497]),tile=pick([0xcc603b,0xbb462e,0xb55938]),base=at(z,side*9.1,-.09);
- frame(base,side*PI/2+atan2(slope(z),1));
+function home(z,side,id,baseAt,yawAt){
+ let col=pick([0xf8d890,0xd5936c,0x91c7ba,0xf2c7b4,0xbfd497]),tile=pick([0xcc603b,0xbb462e,0xb55938]),base=baseAt||at(z,side*9.1,-.09);
+ frame(base,yawAt??side*PI/2+atan2(slope(z),1));
  box(0,.03,0,8.56,.58,6.86,0x9f7860);box(0,1.83,.64,7.96,3.13,4.85,col);
  box(0,.56,.64,8.03,.47,4.95,tile);box(0,1.485,-1.871,1.34,2.34,.22,teal);box(0,1.46,-2,.996,2.23,.11,wood);
  for(let x of [-2.51,2.51]){

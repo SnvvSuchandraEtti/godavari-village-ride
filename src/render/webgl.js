@@ -37,18 +37,23 @@ function gpuRenderer(canvas,tex){
  k=int(mode+.1);world=pos;uv=tex;
  if(k==2||k==3)world.x+=sin(clock*1.94+pos.z*.94+pos.x*.39)*sin(pos.y*1.7)*(k==2?.064:.086);
  if(k==8)world.x+=sin(clock*.034)*5.;
- vec3 d=world-(k>=7?vec3(0.):eye);float z=dot(d,fore);
+ vec3 d=world-((k==7||k==8)?vec3(0.):eye);float z=dot(d,fore);
  gl_Position=vec4(dot(d,side)*zoom/aspect,dot(d,vert)*zoom,1.00036*z-.096,z);
  color=col/255.*(k==6?vec3(1.):tint);
  }`,`
  in vec3 color; in vec3 world; in vec2 uv;flat in int k;
- uniform sampler2D art;
+ uniform sampler2D art,delta;
  out vec4 frag;
  float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  void main(){
  float d=1./gl_FragCoord.w;vec3 c=color;
  float fog=1.-exp(-d*d/(reach*reach));
- if(k==1){
+ if(k==9){
+ c=texture(delta,uv).rgb*tint;
+ float shade=sin(world.x*.18+clock*.22)+sin(world.z*.33+world.x*.08+clock*.28);
+ c*=1.-.13*smoothstep(.3,1.88,shade);
+}
+ if(k==1||k==9){
  vec2 p=world.xz;
  float grain=hash(floor(p*33.))-.5;
  c*=1.+(.076*grain+.035*sin(p.x*6.+sin(p.y*.38))+.029*(hash(floor(p*3.))-.5))*max(0.,1.-d*.03);
@@ -70,10 +75,17 @@ function gpuRenderer(canvas,tex){
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
- const buffers=new Map(),stream=gl.createBuffer(),locs=new Map(),vao=gl.createVertexArray();
+ let deltaTexture;
+ gl.useProgram(scene);gl.uniform1i(gl.getUniformLocation(scene,'delta'),1);
+ let generation=0;const buffers=new Map(),stream=gl.createBuffer(),locs=new Map(),vao=gl.createVertexArray();
  for(let p of [background,scene]){let dict={};for(let name of 'eye fore side vert aspect zoom clock reach zenith horizon sun sea tint'.split(' '))dict[name]=gl.getUniformLocation(p,name);locs.set(p,dict)}
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  return (items,c,t,P,Q)=>{
+ if(P===deltaPalette&&!deltaTexture){
+  gl.activeTexture(gl.TEXTURE1);deltaTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,deltaTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paintDelta());gl.generateMipmap(gl.TEXTURE_2D);
+  gl.activeTexture(gl.TEXTURE0)
+ }
  function set(p){
  gl.useProgram(p);let L=locs.get(p);
  for(let [name,v] of Object.entries({eye:c.eye,fore:c.f,side:c.right,vert:c.u,zenith:mul(P[0],1/255),horizon:mul(P[1],1/255),sun:mul(P[2],1/255),sea:mul(P[4],1/255),tint:P[5]}))if(L[name])gl.uniform3fv(L[name],v);
@@ -81,11 +93,13 @@ function gpuRenderer(canvas,tex){
  }
  gl.viewport(0,0,canvas.width,canvas.height);gl.bindVertexArray(null);
  gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);set(background);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST);set(scene);gl.bindVertexArray(vao);
- for(let [data,buffer] of buffers)if(!items.includes(data)){gl.deleteBuffer(buffer);buffers.delete(data)}
+ generation++;
+ for(let [data,record] of buffers)if(record.used<generation-12){gl.deleteBuffer(record.buffer);buffers.delete(data)}
  for(let i=0;i<items.length;i++){
- let data=items[i],live=i===items.length-1,buf=buffers.get(data);
+ let data=items[i],live=i===items.length-1,record=buffers.get(data),buf=record?.buffer;
+ if(record)record.used=generation;
  let binding=live?stream:(buf||gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,binding);
- if(!buf){gl.bufferData(gl.ARRAY_BUFFER,data,live?gl.STREAM_DRAW:gl.STATIC_DRAW);if(!live)buffers.set(data,binding)}
+ if(!buf){gl.bufferData(gl.ARRAY_BUFFER,data,live?gl.STREAM_DRAW:gl.STATIC_DRAW);if(!live)buffers.set(data,{buffer:binding,used:generation})}
  for(let [j,count,offset] of [[0,3,0],[1,3,12],[2,1,24],[3,2,28]]){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,count,gl.FLOAT,false,36,offset)}
  gl.drawArrays(gl.TRIANGLES,0,data.length/9)
  }
