@@ -97,16 +97,41 @@ h1,h2,p{margin:0}h1{font:normal clamp(48px,9vw,157px)/1 Georgia,serif;letter-spa
  #quick{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + clamp(84px,14vmin,124px))}
  #touch,#hud,#home{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
  #hud,#home{padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right));padding-top:max(var(--edge),env(safe-area-inset-top))}
-}</style></head><body>
+}
+
+.roam #track,.clear #hud>*:not(#touch){display:none}
+.roam #loc{min-width:186px;border-radius:16px;padding:10px 15px}
+.roam #quick{gap:6px}
+.roam #quick button{min-height:42px;padding:.6em 1.1em}
+.roam #quick [data-act=safe]{color:#ffdb8e}
+.roam #msg{top:12%;font-size:14px}
+@media(max-width:740px),(max-height:500px){
+ .roam #loc{min-width:0;padding:8px 11px}
+ .roam #quick button{font-size:13px;padding:7px 12px}
+ .roam #msg{top:24%;font-size:12px}
+ #home .foot .row{gap:1px}
+ #home .foot button{padding-inline:.47em;font-size:12px}
+}
+@media(max-width:380px){
+ #home .foot button{padding-inline:.33em;font-size:11px}
+}
+@media(max-height:430px) and (min-width:660px){
+ .roam #quick{left:50%;bottom:var(--edge);transform:translateX(-50%);right:auto;flex-wrap:nowrap}
+ .roam #msg{top:var(--edge);max-width:35%}
+}
+
+#quick button:hover,#touch button:hover,.round:hover{color:#fff8e6}
+#quick button:focus-visible{color:#fff4d7}
+#quick button.live:hover,#touch button.live:hover,#touch #gas:hover{color:#192c22}</style></head><body>
 <canvas id="screen" aria-label="Godavari village cycling scene"></canvas><div id="shade"></div>
 <section id="home"><div class="bar"><div class="logo"><svg viewBox="0 0 44 40"><path d="M2 22H42M9 19A13 13 0 0 1 35 19M22 1V5M5 7L9 11M39 7L35 11M2 28Q8 24 15 28T29 28T42 28M6 35Q12 31 20 35T37 35"/></svg>STUDIO 369</div><div class="row"><button data-act="lang">తెలుగు</button><button class="round" data-act="mute" aria-label="Sound"></button><button class="round" data-act="settings" aria-label="Settings"></button></div></div>
 <div id="title"><div class="tel" lang="te">గోదావరి</div><h1>GODAVARI</h1><div class="subtitle" data-en="The Village Ride" data-te="పల్లె ప్రయాణం">The Village Ride</div>
-<p class="goal" data-en="Ride 1.15 km to Sri Lakshmi Theatre for the first show." data-te="మొదటి ఆట కోసం శ్రీ లక్ష్మి థియేటర్‌కు 1.15 కి.మీ. తొక్కండి."></p>
-<div class="row actions"><button class="primary" data-act="play"><i data-icon="play"></i><span data-en="Start riding" data-te="ప్రయాణం మొదలు">Start riding</span></button><button data-act="tour"><i data-icon="film"></i><span data-en="Cinematic tour" data-te="చిత్ర విహారం">Cinematic tour</span></button></div></div>
-<div class="bar foot"><div class="row"><button class="quiet" data-act="controls" data-en="Controls" data-te="నియంత్రణలు">Controls</button><button class="quiet" data-act="journal" data-en="Journal" data-te="జ్ఞాపకాలు">Journal</button><button class="quiet" data-act="credits" data-en="Credits" data-te="కృతజ్ఞతలు">Credits</button><button class="quiet" data-act="full" data-en="Fullscreen" data-te="పూర్తి తెర">Fullscreen</button></div><div class="cap">Andhra Pradesh &nbsp; • &nbsp; India</div></div></section>
+<p class="goal" data-en="Find four village stops or catch the first show at Sri Lakshmi." data-te="నాలుగు ప్రదేశాలు చూడండి లేదా శ్రీ లక్ష్మిలో తొలి ఆటకు వెళ్ళండి."></p>
+<div class="row actions"><button class="primary" data-act="explore"><i data-icon="play"></i><span data-en="Explore" data-te="విహారం"></span></button><button data-act="play"><i data-icon="film"></i><span data-en="Theatre Ride" data-te="థియేటర్ ప్రయాణం"></span></button></div></div>
+<div class="bar foot"><div class="row"><button class="quiet" data-act="controls" data-en="Controls" data-te="నియంత్రణలు">Controls</button><button class="quiet" data-act="journal" data-en="Journal" data-te="జ్ఞాపకాలు">Journal</button><button class="quiet" data-act="credits" data-en="Credits" data-te="కృతజ్ఞతలు">Credits</button><button class="quiet" data-act="tour" data-en="Tour" data-te="యాత్ర"></button><button class="quiet" data-act="full" data-en="Fullscreen" data-te="పూర్తి తెర">Fullscreen</button></div><div class="cap">Andhra Pradesh &nbsp; • &nbsp; India</div></div></section>
 <section id="hud" hidden><div class="bar"><div id="loc"><div class="routeLine"><span id="where"></span><span id="stage"></span></div><div class="routeLine stats"><span id="distance"></span><span id="speed"></span></div><div id="track"><div id="progress"></div></div></div><div class="row"><button class="round" data-act="cam" aria-label="Change view"></button><button class="round" data-act="photo" aria-label="Photo mode"></button><button class="round" data-act="bell" aria-label="Bicycle bell"></button><button class="round" data-act="pause" aria-label="Pause"></button></div></div>
-<div id="hint"><span data-en="W / ↑  Pedal　 A D  Steer　 S  Brake　 Space  Cruise" data-te="W  తొక్కండి　 A D  తిప్పండి　 S  బ్రేక్　 Space  ఆటో"></span><button data-act="dismiss" aria-label="Dismiss hint">×</button></div><div id="msg" role="status" hidden></div><div id="info" hidden></div>
-<div id="quick" class="row"><button data-act="visit" hidden></button><button data-act="cruise">Cruise</button></div>
+<div id="hint"><span id="roadHint" data-en="W / ↑  Pedal　 A D  Steer　 S  Brake　 Space  Cruise" data-te="W  తొక్కండి　 A D  తిప్పండి　 S  బ్రేక్　 Space  ఆటో"></span><span id="freeHint" hidden>W pedal　A D steer　S brake / hold to reverse　U turn</span><button data-act="dismiss" aria-label="Dismiss hint">×</button></div><div id="msg" role="status" hidden></div><div id="info" hidden></div>
+<div id="quick" class="row"><button data-act="safe" data-en="Reset" data-te="మళ్లీ" title="Reset to safe ground (R)" hidden></button><button data-act="visit" hidden></button><button data-act="cruise">Cruise</button></div>
 <div id="touch" hidden><div class="row"><button data-key="left" aria-label="Steer left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button data-key="right" aria-label="Steer right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></div><div class="row"><button data-key="down" aria-label="Brake"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6H18V18H6Z"/></svg><span data-en="Brake" data-te="బ్రేక్"></span></button><button class="primary" data-key="up" id="gas" aria-label="Pedal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15L12 8L19 15"/></svg><span data-en="Pedal" data-te="తొక్కండి"></span></button></div></div></section>
 <section id="photo" hidden><div class="cap">Drag to orbit · Scroll to zoom</div><div class="row"><button data-act="out">−</button><button data-act="in">+</button><button data-act="rise">↑</button><button data-act="fall">↓</button><button data-act="panL">←</button><button data-act="panR">→</button><button data-act="snap" class="primary">Save PNG</button><button data-act="back">Done</button></div></section>
 <div id="end" hidden><div class="sheet"><div class="cap">Sri Lakshmi Theatre · Velugupalli</div><hr><h2>వెలుగు</h2><strong data-en="RIDE COMPLETE · FIRST SHOW" data-te="ప్రయాణం పూర్తి · తొలి ఆట"></strong><hr><div id="result"></div><div class="row" style="justify-content:center"><button data-act="restart" data-en="Ride again" data-te="మళ్లీ తొక్కండి"></button><button data-act="return" data-en="Ride back" data-te="వెనక్కి"></button><button data-act="home">Title</button></div></div></div>
@@ -316,9 +341,13 @@ function skyLayer(){
 function ring(x,y,z,R,w,color,n=26){
  let p;for(let i=0;i<=n;i++){let a=i*TAU/n,q=[x,y+R*cos(a),z+R*sin(a)];if(i)rod(p,q,w,color,5);p=q}
 }
+function fitBike(s,height){
+ let dx=.53*sin(s.heading),dz=.53*cos(s.heading),y0=ground(s.x-dx,s.z-dz),y1=ground(s.x+dx,s.z+dz);
+ frame([s.x,(y0+y1)/2+height,s.z],s.heading,height===.017?s.lean:0,atan2(y1-y0,1.06))
+}
 function rider(s,t,first=false){
  const {z,x,v,wheel,lean,dir}=s,bx=road(z)+x;
- frame(at(z,x,.017),atan2(slope(z),1)+(dir<0?PI:0)+s.angle,lean,atan2((grade(z+.5)-grade(z-.5))*dir,1));
+ if(s.explore)fitBike(s,.017);else frame(at(z,x,.017),atan2(slope(z),1)+(dir<0?PI:0)+s.angle,lean,atan2((grade(z+.5)-grade(z-.5))*dir,1));
  const paint=0x049292,rubber=0x22202a,steel=0xc5c8b3,skin=0x99512f,hair=0x261c26,shirt=0xd74427,denim=0x223751;
  const hub=[0,.327,0],head=[0,.88,.365],seat=[0,1,-.17];
  for(let Z of [-.53,.53]){
@@ -380,7 +409,7 @@ function rider(s,t,first=false){
  frame()
 }
 function bikeShadow(s){
- let {x,z}=s;frame(at(z,x,.022),atan2(slope(z),1),0,grade(z+.5)-grade(z-.5));disc(-.32,0,-.22,.398,.97,0x936644,14,0,.23);disc(-.09,.004,0,.19,.772,0x705440);frame()
+ let {x,z}=s;if(s.explore)fitBike(s,.028);else frame(at(z,x,.022),atan2(slope(z),1),0,grade(z+.5)-grade(z-.5));disc(-.32,0,-.22,.398,.97,0x936644,14,0,.23);disc(-.09,.004,0,.19,.772,0x705440);frame()
 }
 // src/world/village.js
 function board(x,y,z,w,h,id){
@@ -401,9 +430,9 @@ function muggu(x,y,z){
  disc(x+cos(a)*.495,y+.009,z+sin(a)*.495,.055,.055,j%2?saffron:rust,6)}
  disc(x,y+.017,z,.137,.14,saffron)
 }
-function home(z,side,id){
- let col=pick([0xf8d890,0xd5936c,0x91c7ba,0xf2c7b4,0xbfd497]),tile=pick([0xcc603b,0xbb462e,0xb55938]),base=at(z,side*9.1,-.09);
- frame(base,side*PI/2+atan2(slope(z),1));
+function home(z,side,id,baseAt,yawAt){
+ let col=pick([0xf8d890,0xd5936c,0x91c7ba,0xf2c7b4,0xbfd497]),tile=pick([0xcc603b,0xbb462e,0xb55938]),base=baseAt||at(z,side*9.1,-.09);
+ frame(base,yawAt??side*PI/2+atan2(slope(z),1));
  box(0,.03,0,8.56,.58,6.86,0x9f7860);box(0,1.83,.64,7.96,3.13,4.85,col);
  box(0,.56,.64,8.03,.47,4.95,tile);box(0,1.485,-1.871,1.34,2.34,.22,teal);box(0,1.46,-2,.996,2.23,.11,wood);
  for(let x of [-2.51,2.51]){
@@ -659,6 +688,377 @@ function sceneStream(){
  items.push(dynamic(s,t));return items
  }
 }
+// src/core/explore.js
+// World metres. North is +z. Nothing in the integrator steers towards a road.
+const lanes=[
+ [5.6,[[0,-15],[0,14]]],
+ [3.6,[[0,14],[0,43],[0,59],[0,78]]],
+ [4.6,[[-49,14],[0,14],[33,14],[48,9]]],
+ [3.4,[[-32,14],[-35,31],[-32,56],[-27,70],[0,78],[29,71],[36,55],[33,14]]],
+ [2.5,[[-32,56],[0,59],[36,55]]],
+ [2.1,[[0,36],[16,42],[34.9,40]]],
+ [3.2,[[-49,14],[-51,-11],[0,-15],[48,-12],[48,9]]]
+];
+const segments=lanes.flatMap(([w,a])=>a.slice(1).map(([x,z],i)=>{
+ const [X,Z]=a[i],dx=x-X,dz=z-Z;
+ return {X,Z,dx,dz,l:dx*dx+dz*dz,w:w/2}
+}));
+function verge(x,z){
+ let dist=Infinity;
+ for(let a of segments){
+  let u=x-a.X,v=z-a.Z,t=clamp((u*a.dx+v*a.dz)/a.l);
+  dist=min(dist,sqrt((u-t*a.dx)**2+(v-t*a.dz)**2)-a.w)
+ }
+ return dist
+}
+const shore=x=>84-7*(x/62)**2+1.6*sin(x*.15),
+bank=(x,z)=>min(shore(x)-z,62-abs(x)+1.6*sin(.16*z),z+24+2*sin(.13*x)),
+hill=(x,z)=>1.67*Math.exp(-((x/14)**2+((z-44)/12)**2))+.16*sin(.14*x)*sin(.13*z),
+ground=(x,z)=>hill(x,z)+.79*ease(-.45,1.25,bank(x,z))-.79,
+fields=(x,z)=>z>21&&z<72&&(abs(x)>11||z>46)&&abs(x)<55,
+place=(x,z)=>z>70?'Godavari Ghat':abs(x)<11&&z>20&&z<46?'Coconut grove':z>21?'Paddy bund':'Velugupalli';
+const finds=[
+ [0,5,'Tea stall','టీ దుకాణం','The kettle is already on. From the lane, take the opening between the coconut trees or follow the roofs west.'],
+ [-32,56,'Egret bund','కొంగల గట్టు','Wait by the old wind pump. White wings lift out of the rice and turn towards the river.'],
+ [0,78,'Ferry steps','రేవు మెట్లు','The last crossing before supper. Look for the painted boats below the garlands.'],
+ [33,14,'Temple square','గుడి కూడలి','Marigolds hang across the shrine. A narrow track behind the fields leads back through the grove.']
+];
+const houses=[[-9,-6,null],[9,-6,null],[-9,5,2],[9,5,3],[-22,5,null],[-34,5,null],[21,5,null],[34,5,null],[-46,23,null],[21,23,null]];
+const woods=[],solids=[];
+function wall(x,z,w,d,h=5){solids.push({x,z,w,d,h})}
+for(let [x,z,id] of houses){
+ wall(x,z,3.55,4.48);
+ if(id)wall(x-Math.sign(x)*4.35,z,.92,2.4,2.45)
+}
+wall(40,15,3.25,3.3,10);wall(-38,55,1.34,1.34,8);
+for(let side of [-1,1]){
+ wall(side*4,78,.25,.25);wall(side*4,81,.25,.25)
+}
+for(let x of [-5,5])for(let z of [0,9.7,18])wall(x,z,.06,.06);
+for(let x of [-4.7,4.7])wall(x,79.5,.53,2,.95);
+wall(-3.14,4,.21,.21,1.75);wall(3.12,6,.21,.21,1.75);
+function plantings(){
+ const roll=rng(817);
+ function plant(x,z,h,type){
+  if(bank(x,z)<2||verge(x,z)<1||blocked(x,z,1.2))return;
+  woods.push([x,z,h,type]);wall(x,z,type?.29:.19,type?.29:.19,type?h*.62:h)
+ }
+ for(let side of [-1,1]){
+  for(let j=0;j<8;j++){
+   plant(side*(3.4+roll()*1.3),20+j*3.38,5.8+roll()*2.2,j%3===1);
+   plant(side*(7+roll()*2),20+j*3.3,6+roll()*3,j%2===0)
+  }
+  for(let j=0;j<16;j++)plant(side*(55+roll()*4),-18+j*6,5+roll()*6,j%4===1);
+  for(let j=0;j<9;j++)plant(side*(6+roll()*47),-21+roll()*4,5+roll()*5,j%2);
+  for(let j=0;j<7;j++)plant(side*(9+j*7+roll()*2),shore(side*(9+j*7))-4,5+roll()*5,false);
+  for(let [x,z] of [[4,0],[5,10],[13,19],[28,19],[42,10],[46,-5],[26,47],[22,62],[40,66],[44,34]])plant(side*x,z,6+roll()*3,false)
+ }
+}
+function blocked(x,z,pad=.62,clearance=0){
+ return bank(x,z)<1+pad||solids.some(a=>a.h>clearance&&abs(x-a.x)<a.w+pad&&abs(z-a.z)<a.d+pad)
+}
+plantings();
+const districtState=()=>({...startState(),explore:true,z:-3,heading:0,follow:0,elevation:ground(0,-3),yawRate:0,reverse:0,metres:0,impact:0});
+function rideDistrict(s,dt,k){
+ s.time+=dt;s.impact=max(0,s.impact-dt);
+ let road=verge(s.x,s.z),rough=ease(-.22,.55,road),paddy=fields(s.x,s.z);
+ let drive=k.up||s.cruise,brake=k.down;
+ if(brake)s.cruise=false;
+ let speed=abs(s.v),target=drive?mix(7.5,paddy?3.6:4.9,rough):0;
+ if(brake){
+  s.reverse=s.v>.01||k.up?0:s.reverse+dt;
+  target=s.reverse>.43?-2.55:0
+ }else s.reverse=0;
+ s.braking=!!brake&&s.v>0;
+ let accel=(s.braking||s.v<0&&drive)?7:target===0?1.25+rough:abs(target)<speed?3.1:3.4-rough*.85;
+ s.v+=clamp(target-s.v,-dt*accel,dt*accel);
+ let axis=Number(!!k.right)-Number(!!k.left);
+ let rate=axis*(s.calm?.82:1)*(s.v<0?-1:1)*mix(1.78,1.1,ease(2,7.5,speed));
+ s.yawRate=mix(s.yawRate,rate,1-Math.exp(-12*dt));s.heading+=dt*s.yawRate;
+ s.lean=mix(s.lean,-s.yawRate*s.v*.034,1-Math.exp(-8*dt));
+ let x=s.x,z=s.z,dx=sin(s.heading)*s.v*dt,dz=cos(s.heading)*s.v*dt;
+ if(!blocked(x+dx,z+dz)){s.x+=dx;s.z+=dz}
+ else{
+  if(!blocked(x+dx,z))s.x+=dx;
+  else if(!blocked(x,z+dz))s.z+=dz;
+  s.v*=Math.exp(-10*dt);s.impact=.42
+ }
+ let metres=hypot(s.x-x,s.z-z),turn=metres*Math.sign(s.v)/.35;
+ s.metres+=metres;s.wheel+=turn;
+ if(drive&&!brake||s.v<0)s.crank+=turn;
+ s.follow=mix(s.follow,s.heading,1-Math.exp(-(s.calm?5.4:8.2)*dt));
+ s.elevation=mix(s.elevation,ground(s.x,s.z),1-Math.exp(-dt*8));
+ finds.forEach(([X,Z],i)=>{if(hypot(s.x-X,s.z-Z)<6)s.found|=1<<i})
+}
+function districtPose(s,mode,photo,aspect){
+ let portrait=aspect<.86,a=s.follow,dist=portrait?6.65:5.32,y=2.48,look=1.12,pan=0,front=2.3,fov=portrait?67:57;
+ if(s.cam===1){dist=7.2;y=5.6;front=3.6}
+ if(mode==='photo'){a+=photo.a;dist=photo.d*cos(photo.b);front=photo.forward;pan=photo.pan;look=photo.y;y=look+photo.d*sin(photo.b);fov=photo.fov}
+
+ if(mode==='ride'){
+  let limit=dist;
+  // A soft shoulder around the collision shape leads into and out of a close view.
+  for(let o of solids){
+   let dx=s.x-o.x,dz=s.z-o.z,d=dx*sin(a)+dz*cos(a);
+   let breadth=abs(cos(a))*o.w+abs(sin(a))*o.d,depth=abs(sin(a))*o.w+abs(cos(a))*o.d;
+   if(d+depth<.08||d-depth>dist||o.h<1.45+(y-1.45)*max(0,d-depth)/dist)continue;
+   let gap=abs(dx*cos(a)-dz*sin(a))-breadth;
+   if(gap>1.25)continue;
+   limit=min(limit,mix(max(.65,d-depth-.32),dist,ease(.24,1.25,gap)))
+  }
+  let delta=max(0,s.time-(s.boomTime??s.time));s.boomTime=s.time;
+  s.boom=min(limit,(s.boom??limit)+delta*5);
+  let close=1-s.boom/dist;dist=s.boom;front*=1-close;y+=close*.68
+ }
+ let F=[sin(a),0,cos(a)],side=[cos(a),0,-sin(a)],base=[s.x,s.elevation,s.z];
+ let aim=add(add(add(base,mul(side,pan)),mul(F,front)),[0,look,0]);
+ let eye=add(add(base,mul(F,-dist)),[0,y,0]);
+ if(mode==='photo')eye=add(eye,add(mul(side,pan),mul(F,front)));
+ eye[1]=max(ground(eye[0],eye[2])+.4,eye[1]);
+ let f=unit(sub(aim,eye)),right=unit(cross(up,f));
+ return {eye,f,right,u:cross(f,right),scale:1/Math.tan(PI*fov/360),aspect}
+}
+// src/world/district.js
+// A painted ground map is generated once, entirely offline. Paths and contact
+// shadows share one texture, so there are no floating decals on the slope.
+function paintDelta(){
+ const map=document.createElement('canvas');map.width=map.height=2048;
+ const g=map.getContext('2d');g.scale(16,16);g.translate(64,32);
+ rand=rng(105);
+ g.fillStyle='#87ad51';g.fillRect(-64,-32,128,128);
+ for(let i=0;i<2800;i++){
+  g.fillStyle=pick(['#cad75528','#44744727','#53794528']);
+  g.beginPath();g.ellipse(r(-64,64),r(-24,84),r(.3,5),r(.2,2),0,0,TAU);g.fill()
+ }
+ for(let i=-55;i<55;i+=11)for(let j=21;j<72;j+=13){
+  if(abs(i+5)<11&&j<46)continue;
+  g.fillStyle=pick(['#bdc634','#9ebe32','#cfcb4b','#78af3c']);g.fillRect(i,j,10.73,12.7);
+  g.fillStyle='#536c2542';for(let a=0;a<10;a++)g.fillRect(i+a*1.08,j,.28,12.7)
+ }
+ for(let [x,z] of houses){
+  g.fillStyle='#d1a469';g.fillRect(x-5,z-5,10,10)
+ }
+ function stroke(offset,width,color){
+  g.lineCap=g.lineJoin='round';g.strokeStyle=color;
+  for(let {X,Z,dx,dz,l,w} of segments){
+   let x=X+offset*w*dz/sqrt(l),z=Z-offset*w*dx/sqrt(l);
+   g.lineWidth=width*w;g.beginPath();g.moveTo(x,z);g.lineTo(x+dx,z+dz);g.stroke()
+  }
+ }
+ stroke(0,2.23,'#87913f');stroke(0,2,'#b98753');stroke(0,1.87,'#d7a467');
+ for(let d of [-1,1]){stroke(.42*d,.32,'#eaba7c');stroke(.56*d,.037,'#b7804a')}
+ for(let i=0;i<33000;i++){
+  let x=r(-62,62),z=r(-24,84),a=r(.025,.18);
+  g.fillStyle=pick(['#ffefb044','#5935192e','#ffefb03c']);g.fillRect(x,z,a,a*.7)
+ }
+ for(let i=-64;i<64;i+=.1){
+  g.fillStyle='#e2b775';g.fillRect(i,shore(i)-1.65,.11,4);
+  g.fillRect(i,-27,.11,4.6-2*sin(i*.13))
+ }
+ for(let [x,z] of houses){g.fillStyle='#422a2f66';g.fillRect(x-5.6,z-6,9.2,10)}
+ for(let [x,z,h,t] of woods){
+  let X=x-h*.4,Z=z-h*.64;
+  g.strokeStyle='#1a372855';g.lineWidth=.35;
+  g.beginPath();g.moveTo(x,z);g.lineTo(X,Z);g.stroke();
+  for(let i=0;i<16;i++){
+   let a=i*2.4;
+   g.fillStyle=t?'#19362a2d':'#23352851';
+   g.beginPath();g.ellipse(X+cos(a)*1.48,Z+sin(a)*1.48,t?r(.9,2.3):r(1,2),t?1.4:.34,a,0,TAU);g.fill()
+  }
+ }
+ return map
+}
+const deltaPalette=[[40,148,207],[255,225,171],[255,251,208],[88,142,134],[26,143,157],[1.04,1.015,.96]];
+function floodplain(){
+ frame();
+ for(let x=-64;x<64;x+=2)for(let z=-28;z<88;z+=2){
+  if(bank(x,z)<-3)continue;
+  const node=(X,Z)=>[X,ground(X,Z),Z],A=node(x,z),B=node(x+2,z),C=node(x+2,z+2),D=node(x,z+2);
+  let shade=fields(x,z)?0xacbc39:0x86b34d;
+  if(verge(x+.5,z+.5)<0)shade=0xdaa361;
+  for(let p of [A,B,C,A,C,D])vertex(p,rgb(shade),9,(p[0]+64)/128,(p[2]+32)/128)
+ }
+ for(let x=-160;x<160;x+=10)for(let z=-130;z<170;z+=10){
+  if(bank(x,z)>21)continue;
+  quad([x,-.46,z],[x+10,-.46,z],[x+10,-.46,z+10],[x,-.46,z+10],teal,4)
+ }
+ // Reeds and silhouettes across the channel give the river a far bank.
+ rand=rng(125);
+ for(let side of [-1,1])for(let j=-15;j<16;j++){
+  let x=j*8,z=side>0?134+4*sin(j*.63):-52+cos(j)*4;
+  oval(x,-.56,z,12,1.8,6,0x627a40,6,3);
+  oval(x,1,z,8,r(2,6),4,0x376e48,6,3);
+  if(j%2)palm(x,0,z,r(7,13),false)
+ }
+ for(let x of [-84,84])for(let z=-55;z<130;z+=9){
+  oval(x,-1,z,8,2,14,0x709445,6,3);oval(x,1,z,5,r(3,6),7,0x497445,6,3)
+ }
+ return finish()
+}
+function shrine(){
+ frame([40,ground(40,15),15],PI/2);
+ box(0,.23,0,6.5,.65,6.5,0xc57643);box(0,1.9,0,5.6,3.1,5.5,cream);
+ for(let i=-4;i<=4;i++)box(i*.64,1.87,-2.78,.29,3,.06,0xbf422c);
+ box(0,1.56,-2.9,1.74,2.4,.2,0x532537);
+ for(let i=0;i<5;i++){
+  let y=3.32+i*1.15,w=6.7-i*1.04;
+  box(0,y,0,w,.25,w*.9,0xb4412e);box(0,y+.24,0,w+.18,.24,w*.9+.13,saffron);
+  box(0,y+.73,0,w-.64,.76,w*.8,cream);
+  for(let d of [-1,1])for(let j=-2;j<=2;j++){
+   oval(j*w*.169,y+.74,d*w*.39,.24,.39,.25,j%2?teal:rust,6,3);
+   oval(j*w*.169,y+.98,d*w*.39,.13,.19,.14,saffron,5,3)
+  }
+ }
+ tube([0,9,0],[0,10,0],1.5,.3,rust,10);oval(0,10,0,.32,.45,.32,saffron);
+ rod([0,10,0],[0,12,0],.035,wood);tri(W([0,12,0]),W([1.9,11.7,0]),W([0,11.22,0]),0xff641b,3);
+ frame()
+}
+function landing(){
+ // The top of the stone stair is flush with the bank. Water stays below it.
+ for(let i=0;i<9;i++){
+  box(0,-.48-i*.083,82+i*.54,8.6,.98,.58,i%2?0xb68464:0xc99770);
+  for(let d of [-1,1])box(d*4.18,-.36-i*.083,82+i*.54,.28,1.12,.56,cream)
+ }
+ for(let z of [78,81]){
+  for(let d of [-1,1]){
+   box(d*4,2,z,.25,4.3,.25,teal);
+   for(let i=0;i<9;i++)box(d*4,.12+i*.47,z,.27,.18,.27,cream);
+   oval(d*4,4.3,z,.23,.29,.23,saffron)
+  }
+  bunting([-4,4.1,z],[4,4.1,z],.56,z===81)
+ }
+ for(let d of [-1,1]){
+  for(let i=0;i<4;i++)box(d*4.58,.24,78+i,.74,.57,.92,rust);
+  for(let j=0;j<4;j++)blossoms(d*5,78+j,0xff8220);
+  for(let i=0;i<4;i++)tube([d*5,.45,78+i],[d*5,.9,78+i],.18,.32,0xb94c2b,8);
+ }
+ frame()
+}
+function mill(t,base=false){
+ frame([-38,ground(-38,55),55],1);
+ if(base){
+  for(let d of [-1,1])for(let e of [-1,1]){
+   rod([1.2*d,0,1.2*e],[.21*d,7,.21*e],.072,iron);
+   rod([1.2*d,0,1.2*e],[-.6*d,4,.6*e],.036,iron)
+  }
+  box(0,7,0,.85,.64,1,rust)
+ }else{
+  for(let i=0;i<12;i++){
+   let a=i*TAU/12+t*.65,pt=(u,h)=>[cos(a+u)*h,7+sin(a+u)*h,-.58];
+   rod(pt(0,0),pt(0,2.3),.023,iron,3);
+   face(pt(0,1),pt(.17,1),pt(.35,2.34),pt(0,2.34),i%3?cream:rust)
+  }
+  oval(0,7,-.66,.26,.26,.18,rust)
+ }
+ frame()
+}
+function villageBlock(){
+ rand=rng(541);
+ for(let [x,z,id] of houses)home(z,Math.sign(x),id,[x,ground(x,z)-.09,z],Math.sign(x)*PI/2);
+ for(let z of [0,9.7,18]){
+  bunting([-5,4.5,z],[5,4.5,z],.88);
+  for(let x of [-5,5])rod([x,0,z],[x,4.55,z],.048,wood)
+ }
+ for(let z of [-3,5,12.8])muggu(0,ground(0,z)+.043,z);
+ person(-3.14,ground(-3,4),4,0xc93453,0,true);person(3.12,ground(3,6),6,teal);
+ shrine();
+ return finish()
+}
+function blossoms(x,z,c){
+ let y=ground(x,z);
+ for(let j=0;j<6;j++){
+  let X=x+r(-.44,.44),Z=z+r(-.32,.32),h=y+r(.28,.72),p=[X,h,Z];
+  tri([X-.09,y-.12,Z],[X+.07,y-.12,Z],p,0x347346,2);
+  for(let i=0;i<5;i++){
+   let a=i*TAU/5,q=u=>[X+cos(u)*.112,h+sin(u)*.093+.03,Z+.045*cos(u)];
+   tri(p,q(a-.51),q(a+.51),i%2?c:tone(c,1.26),2)
+  }
+  tri([X-.05,h-.03,Z-.04],[X+.05,h-.03,Z-.04],[X,h+.052,Z-.05],0xffcb32,2)
+ }
+}
+function patchDelta(X,Z,detail){
+ rand=rng(773+X*5323+Z*873);
+ for(let [x,z,h,type] of woods)if(x>=X&&x<X+16&&z>=Z&&z<Z+16){
+  if(type)tree(x,ground(x,z)-.16,z,h);else palm(x,ground(x,z)-.15,z,h,detail)
+ }
+ rand=rng(941+X*225+Z*713);
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){
+  let x=X+i+.5,z=Z+j+.5,d=bank(x,z),edge=verge(x,z);
+  if(d<1.45||edge<.32||z>76&&abs(x)<3.3)continue;
+  let field=fields(x,z),y=ground(x,z);
+  if(field){
+   let green=sin(x*.3+z*.21)>.25;
+   let col=green?0x96bf28:0xd4cd3c;
+   for(let n=0;n<(detail?7:1);n++){
+    let u=x+r(-.41,.41),v=z+r(-.48,.48),h=r(.36,.68),w=detail?.095:.36;
+    let head=[u+.14,y+h,v+.02];
+    tri([u-w,y-.1,v-.07],[u+w,y-.1,v+.08],head,tone(col,r(.7,1.24)),2);
+    if(detail&&n%2===0)tri(head,[u+.23,y+h+.11,v],[u+.17,y+h+.175,v],green?0xe6eb64:0xffe177,2)
+   }
+  }else if(rand()<.32)grass(x,y-.046,z,r(.16,.48),pick(leaves),detail?6:2);
+  if(detail&&(d<3.8||edge<1.08||z>73&&abs(x)<9&&abs(x)>4)&&rand()<.51)
+   blossoms(x,z,pick([0xff493e,0xe62b78,0xff9b0e,cream]))
+ }
+ return finish()
+}
+function movingDelta(s,t){
+ frame();mill(t);
+ for(let j=0;j<3;j++){
+  let x=[-8,9,18][j]+.31*sin(t*.5+j),z=shore(x)+4+j;
+  boat(x,-.45+.055*sin(t*1.68+j),z,1.4+j*.35,[rust,teal,0x244868][j])
+ }
+ let ferry=-46+88*(.5+.5*sin(t*.048));
+ frame([ferry,-.33,104],PI/2);
+ box(0,.14,0,2.6,.67,10,0x1a5356);box(0,.49,0,2.64,.12,10,cream);
+ for(let d of [-1,1])for(let i=-3;i<=3;i++)rod([d,0,i],[d,2.44,i],.045,wood);
+ box(0,2.4,0,2.57,.21,7.54,rust);box(0,1.28,2,2,1.61,1.62,cream);frame();
+ for(let i=0;i<14;i++){
+  let a=.25*t+i*1.72,x=-24+cos(a)*12+i*2,z=63+sin(a)*10,h=4.8+2*sin(a*.7)+i*.37;
+  let flap=sin(i+t*5)*.36;
+  for(let d of [-1,1]){
+   tri([x,h,z],[x+d*.34,h+flap*.62+.11,z],[x,h,z-.24],cream);
+   tri([x+d*.34,h+flap*.62+.11,z],[x+d*.71,h+flap,z-.16],[x,h,z-.24],cream)
+  }
+ }
+ bikeShadow(s);rider(s,t);return finish()
+}
+// Static batches are split once so turning away from town also removes its
+// roof tiles and porch details from the vertex workload.
+function tiles(data,width,sky=false){
+ const chunks=new Map();
+ for(let j=0;j<data.length;j+=27){
+  let x=floor(data[j]/width),z=floor(data[j+2]/width),key=x+':'+z;
+  if(!chunks.has(key))chunks.set(key,{x:(x+.5)*width,z:(z+.5)*width,r:width*.74,values:[],sky});
+  let tile=chunks.get(key);
+  for(let k=j;k<j+27;k+=9)tile.r=max(tile.r,hypot(data[k]-tile.x,data[k+2]-tile.z));
+  for(let k=j;k<j+27;k++)tile.values.push(data[k])
+ }
+ return [...chunks.values()].map(({values,...meta})=>({...meta,data:new Float32Array(values)}))
+}
+function deltaStream(){
+ const fixed=[...tiles(skyLayer(),96,true),...tiles(floodplain(),48),...tiles(villageBlock(),16)];
+ landing();mill(0,true);fixed.push(...tiles(finish(),32));
+ const cache=new Map();
+ return (s,t,q,c)=>{
+  let list=[],used=new Set();
+  const tan=c.aspect/c.scale,sep=sqrt(1+tan*tan);
+  function visible(x,z,r){
+   let along=x*c.f[0]+z*c.f[2],lateral=abs(x*c.right[0]+z*c.right[2]);
+   // Expand the cone for the top of a palm and the angled high view.
+   return along>=-r-abs(c.f[1])*18&&lateral<=tan*(along+abs(c.f[1])*22)+sep*r
+  }
+  for(let o of fixed)if(visible(o.x-(o.sky?0:c.eye[0]),o.z-(o.sky?0:c.eye[2]),o.r+(o.sky?12:0)))list.push(o.data);
+  for(let X=-64;X<64;X+=16)for(let Z=-32;Z<96;Z+=16){
+   let x=X+8-c.eye[0],z=Z+8-c.eye[2],d=hypot(x,z);
+   if(d>65+q*14||!visible(x,z,16))continue;
+   let high=d<19+q*7,key=X+','+Z+','+high;
+   if(!cache.has(key))cache.set(key,patchDelta(X,Z,high));
+   used.add(key);list.push(cache.get(key))
+  }
+  if(cache.size>88)for(let key of cache.keys())if(!used.has(key))cache.delete(key);
+  list.push(movingDelta(s,t));return list
+ }
+}
 // src/render/software.js
 // CPU reference path for deterministic stills, trailer frames and fallback displays.
 function raster(items,camera,time,P,w,h,tex,out){
@@ -693,7 +1093,7 @@ function raster(items,camera,time,P,w,h,tex,out){
  for(let ar of items)for(let i=0;i<ar.length;i+=27){
  k=ar[i+6];let depth=0,cut=false;
  for(let m=0;m<3;m++){let j=i+m*9;
- let x=ar[j]-(k>=7?0:eye[0]),y=ar[j+1]-(k>=7?0:eye[1]),z=ar[j+2]-(k>=7?0:eye[2]);
+ let x=ar[j]-((k===7||k===8)?0:eye[0]),y=ar[j+1]-((k===7||k===8)?0:eye[1]),z=ar[j+2]-((k===7||k===8)?0:eye[2]);
  if(k===2||k===3)x+=sin(time*1.94+ar[j+2]*.94+ar[j]*.39)*sin(ar[j+1]*1.7)*(k===2?.064:.086);
  let d=x*f[0]+y*f[1]+z*f[2];
  if(d<.045){cut=true;break}
@@ -746,18 +1146,23 @@ function gpuRenderer(canvas,tex){
  k=int(mode+.1);world=pos;uv=tex;
  if(k==2||k==3)world.x+=sin(clock*1.94+pos.z*.94+pos.x*.39)*sin(pos.y*1.7)*(k==2?.064:.086);
  if(k==8)world.x+=sin(clock*.034)*5.;
- vec3 d=world-(k>=7?vec3(0.):eye);float z=dot(d,fore);
+ vec3 d=world-((k==7||k==8)?vec3(0.):eye);float z=dot(d,fore);
  gl_Position=vec4(dot(d,side)*zoom/aspect,dot(d,vert)*zoom,1.00036*z-.096,z);
  color=col/255.*(k==6?vec3(1.):tint);
  }`,`
  in vec3 color; in vec3 world; in vec2 uv;flat in int k;
- uniform sampler2D art;
+ uniform sampler2D art,delta;
  out vec4 frag;
  float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  void main(){
  float d=1./gl_FragCoord.w;vec3 c=color;
  float fog=1.-exp(-d*d/(reach*reach));
- if(k==1){
+ if(k==9){
+ c=texture(delta,uv).rgb*tint;
+ float shade=sin(world.x*.18+clock*.22)+sin(world.z*.33+world.x*.08+clock*.28);
+ c*=1.-.13*smoothstep(.3,1.88,shade);
+}
+ if(k==1||k==9){
  vec2 p=world.xz;
  float grain=hash(floor(p*33.))-.5;
  c*=1.+(.076*grain+.035*sin(p.x*6.+sin(p.y*.38))+.029*(hash(floor(p*3.))-.5))*max(0.,1.-d*.03);
@@ -779,10 +1184,17 @@ function gpuRenderer(canvas,tex){
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
- const buffers=new Map(),stream=gl.createBuffer(),locs=new Map(),vao=gl.createVertexArray();
+ let deltaTexture;
+ gl.useProgram(scene);gl.uniform1i(gl.getUniformLocation(scene,'delta'),1);
+ let generation=0;const buffers=new Map(),stream=gl.createBuffer(),locs=new Map(),vao=gl.createVertexArray();
  for(let p of [background,scene]){let dict={};for(let name of 'eye fore side vert aspect zoom clock reach zenith horizon sun sea tint'.split(' '))dict[name]=gl.getUniformLocation(p,name);locs.set(p,dict)}
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  return (items,c,t,P,Q)=>{
+ if(P===deltaPalette&&!deltaTexture){
+  gl.activeTexture(gl.TEXTURE1);deltaTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,deltaTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paintDelta());gl.generateMipmap(gl.TEXTURE_2D);
+  gl.activeTexture(gl.TEXTURE0)
+ }
  function set(p){
  gl.useProgram(p);let L=locs.get(p);
  for(let [name,v] of Object.entries({eye:c.eye,fore:c.f,side:c.right,vert:c.u,zenith:mul(P[0],1/255),horizon:mul(P[1],1/255),sun:mul(P[2],1/255),sea:mul(P[4],1/255),tint:P[5]}))if(L[name])gl.uniform3fv(L[name],v);
@@ -790,11 +1202,13 @@ function gpuRenderer(canvas,tex){
  }
  gl.viewport(0,0,canvas.width,canvas.height);gl.bindVertexArray(null);
  gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);set(background);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST);set(scene);gl.bindVertexArray(vao);
- for(let [data,buffer] of buffers)if(!items.includes(data)){gl.deleteBuffer(buffer);buffers.delete(data)}
+ generation++;
+ for(let [data,record] of buffers)if(record.used<generation-12){gl.deleteBuffer(record.buffer);buffers.delete(data)}
  for(let i=0;i<items.length;i++){
- let data=items[i],live=i===items.length-1,buf=buffers.get(data);
+ let data=items[i],live=i===items.length-1,record=buffers.get(data),buf=record?.buffer;
+ if(record)record.used=generation;
  let binding=live?stream:(buf||gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,binding);
- if(!buf){gl.bufferData(gl.ARRAY_BUFFER,data,live?gl.STREAM_DRAW:gl.STATIC_DRAW);if(!live)buffers.set(data,binding)}
+ if(!buf){gl.bufferData(gl.ARRAY_BUFFER,data,live?gl.STREAM_DRAW:gl.STATIC_DRAW);if(!live)buffers.set(data,{buffer:binding,used:generation})}
  for(let [j,count,offset] of [[0,3,0],[1,3,12],[2,1,24],[3,2,28]]){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,count,gl.FLOAT,false,36,offset)}
  gl.drawArrays(gl.TRIANGLES,0,data.length/9)
  }
@@ -857,13 +1271,13 @@ const icons={
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
 let canvas=el('screen');const touch='ontouchstart' in window||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
 let s=startState(),mode='menu',keys={},dialog='',backTo='',photo={},notice='',noticeUntil=0,clock=0,prev=0,frames=0,watch=0,fps=0,adapt=1,slow=0,triangles=0,draws=0,stored=true,dirty=true,ready=false;
-const pref={lang:0,quality:touch?0:1,light:1,vol:.6,mute:false,music:true,amb:true,visits:0,photos:0,stats:false,hints:true};
+const pref={lang:0,quality:touch?0:1,light:1,vol:.6,mute:false,music:true,amb:true,visits:0,photos:0,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,stats:false,hints:true};
 try{let data=JSON.parse(localStorage.getItem('369.godavari.1')||'{}');for(let k of Object.keys(pref))if(typeof data[k]===typeof pref[k])pref[k]=data[k]}catch{stored=false}
 for(let k of ['quality','light','lang'])pref[k]=floor(clamp(pref[k],0,k==='lang'?1:2));
 pref.vol=clamp(pref.vol);
 function save(){try{localStorage.setItem('369.godavari.1',JSON.stringify(pref))}catch{stored=false}}
 const lang=(en,te)=>pref.lang?te:en;
-const audio=soundscape(),itemsFor=sceneStream();let render,tex,soft,software=false;
+const audio=soundscape(),itemsFor=sceneStream();let district,render,tex,soft,software=false;
 function resize(){
  let ratio=software?min(1,560/innerWidth,360/innerHeight):min(devicePixelRatio||1,[.85,1.1,1.5][pref.quality])*adapt;
  let maxW=[1024,1536,2048][pref.quality],limit=maxW/max(innerWidth,innerHeight);
@@ -871,17 +1285,21 @@ function resize(){
  canvas.width=max(1,Math.round(innerWidth*ratio));canvas.height=max(1,Math.round(innerHeight*ratio));dirty=true
 }
 function draw(state=s,phase=mode,T=clock){
- let c=pose(state,phase,photo,canvas.width/canvas.height),q=software?0:pref.quality,list=itemsFor(state,T,q,c);
+ let c=(state.explore?districtPose:pose)(state,phase,photo,canvas.width/canvas.height),q=software?0:pref.quality;
+ let list=state.explore?(district??=deltaStream())(state,T,q,c):itemsFor(state,T,q,c);
  triangles=list.reduce((n,b)=>n+b.length/27,0);draws=list.length+1;
- render(list,c,T,palettes[pref.light],q);dirty=false
+ render(list,c,T,state.explore?deltaPalette:palettes[pref.light],q);dirty=false
 }
 function localize(){
  document.documentElement.lang=pref.lang?'te':'en';
  all('[data-en]').forEach(e=>e.textContent=lang(e.dataset.en,e.dataset.te));button('lang').textContent=lang('తెలుగు','English');
  for(let e of all('[data-act="mute"]'))e.innerHTML=icon(pref.mute?'mute':'on');
- button('cruise').textContent=lang('Cruise','ఆటో');
+ button('cruise').textContent=s.explore?lang('Turn','వెనక్కి'):lang('Cruise','ఆటో');
 }
 function views(){
+ document.body.classList.toggle('roam',!!s.explore);
+ document.body.classList.toggle('clear',!!s.hiddenHUD&&!dialog&&mode==='ride');
+ button('safe').hidden=!s.explore;el('freeHint').hidden=!s.explore;el('roadHint').hidden=!!s.explore;
  for(let [id,ok] of Object.entries({home:mode==='menu',hud:mode==='ride',veil:!!dialog,photo:mode==='photo',end:mode==='end',touch:touch&&!s.tour,hint:pref.hints&&!touch&&s.time<8&&!s.tour,info:pref.stats,quick:!s.tour,loc:!s.tour})){el(id).hidden=!ok}
  for(let a of ['cam','bell'])button(a).hidden=s.tour;
  if(mode==='end')el('result').textContent=lang('Balcony • Seat 369  /  '+count(s.found)+' of 8 memories','బాల్కనీ • సీటు 369  /  '+count(s.found)+' జ్ఞాపకాలు');
@@ -901,7 +1319,7 @@ function releaseInput(id){
 }
 function resetKeys(){held.clear();keys={};all('[data-key]').forEach(e=>e.classList.remove('live'))}
 function tell(t,len=2.65){notice=t;noticeUntil=clock+len}
-function ride(tour=false){resetKeys();s=startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
+function ride(tour=false,free=false){resetKeys();s=free?districtState():startState();s.tour=tour;mode='ride';dialog='';clock=prev=watch=frames=0;noticeUntil=0;audio.start();views()}
 function pause(){if(mode==='ride'&&!dialog&&s.finish<0)show('pause')}
 function exitPanel(){
  if(dialog){if(backTo&&dialog!=='pause'){show(backTo);return}
@@ -917,14 +1335,20 @@ function input(key,label,opts){
 function show(id){
  resetKeys();backTo=dialog==='pause'?'pause':'';dialog=id;let title='',body='';
  if(id==='pause'){
- title=lang('Ride paused','విరామం');body=wrap(btn('resume',lang('Resume','కొనసాగించండి'),'primary'),btn('turn','Turn around'),btn('reset','Back to road'))+
+ title=lang('Ride paused','విరామం');body=wrap(btn('resume',lang('Resume','కొనసాగించండి'),'primary'),btn('turn','Turn around'),btn('reset',s.explore?'Safe ground':'Back to road'))+
  wrap(btn('settings','Settings'),btn('controls','Controls'),btn('journal','Journal'))+
- wrap(btn('toggleTour',s.tour?'Ride myself':'Tour from here'),btn('restart','Restart'),btn('home','Title screen'))+wrap(btn('full','Fullscreen'))
+ wrap(s.explore?btn('hide',s.hiddenHUD?'Show HUD':'Hide HUD'):btn('toggleTour',s.tour?'Ride myself':'Tour from here'),btn('restart','Restart'),btn('home','Title screen'))+wrap(btn('full','Fullscreen'))
  }else if(id==='controls'){
- title='On the road';body=[['Pedal / brake','W S · ↑ ↓'],['Steer','A D · ← →'],['Follow the road','Space'],['Camera / photo','C / P'],['Bell / mute','B / M'],['Turn around / centre bike','U / R'],['Visit / journal','E / N'],['Tour / pause','J / Esc']].map(x=>row(...x)).join('')+'<p>The bike follows the bends. Steer across the lane and onto the shoulders. Stop near a landmark to look around. On touch screens, hold the arrow buttons or tap Cruise.</p>'
+ title='Controls';body='<p>Explore · Pedal anywhere. Hold the brake to reverse, or tap Turn. Reset returns you to the village. H hides the display. Press H or tap the scene to restore it.</p><p>Theatre Ride · Cruise follows the lane to the cinema.</p>'+[['Pedal / brake','W S · ↑ ↓'],['Steer','A D · ← →'],['Cruise / turn in Explore','Space'],['Camera / photo','C / P'],['Bell / mute','B / M'],['Turn around / centre bike','U / R'],['Visit / journal','E / N'],['Tour / pause','J / Esc']].map(x=>row(...x)).join('')
  }else if(id==='settings'){
  title=lang('Ride settings','సెట్టింగులు');
- body=input('quality','Graphics',['Low','Medium','High'])+input('light','Time of day',['Morning','Golden hour','Evening'])+input('vol','Volume')+input('music','Music')+input('amb','Ambience')+input('mute','Mute all')+input('lang','Language',['English','తెలుగు'])+input('stats','Show frame rate')+input('hints','Start hints')+'<small>'+(software?'Software preview · Use a WebGL 2 browser for smoother riding.':'WebGL 2 · Resolution adjusts to sustain motion.')+'</small>'
+ body=input('quality','Graphics',['Low','Medium','High'])+input('calm','Reduced camera motion')+(s.explore?'':input('light','Theatre light',['Morning','Golden hour','Evening']))+input('vol','Volume')+input('music','Music')+input('amb','Ambience')+input('mute','Mute all')+input('lang','Language',['English','తెలుగు'])+input('stats','Show frame rate')+input('hints','Start hints')+'<small>'+(software?'Software preview · Use a WebGL 2 browser for smoother riding.':'WebGL 2 · Resolution adjusts to sustain motion.')+'</small>'
+ }else if(id==='journal'&&s.explore){
+ title=count(s.found)+' / 4 · '+lang('Village stops','ప్రదేశాలు');
+ body=finds.map((a,i)=>row(a[2+pref.lang],s.found>>i&1?'✓':'…')).join('')+'<p>Each new outing starts a fresh journal.</p>'
+ }else if(id==='visit'&&s.explore){
+ let a=finds[nearby()];if(!a){dialog='';views();return}
+ title=a[2+pref.lang];body='<p>'+a[4]+'</p>'+wrap(btn('look','Look around','primary'),btn('resume','Keep riding'))
  }else if(id==='journal'){
  title=count(pref.visits)+' / 8 '+lang('memories','జ్ఞాపకాలు');
  body=spots.map((a,i)=>row((pref.visits>>i&1?'✓　':'·　')+a[pref.lang+1],a[0]+' m')).join('')+'<p>'+pref.photos+' photos taken</p><small>'+(stored?'Progress stays on this browser.':'Browser storage unavailable. Progress lasts until you close this view.')+'</small>'
@@ -938,10 +1362,11 @@ function show(id){
  el('panel').innerHTML='<h2>'+title+'</h2>'+body;
  el('panel').parentElement.scrollTop=0;views()
 }
-function nearby(){return spots.findIndex(a=>abs(a[0]-s.z)<12)}
+function nearby(){return s.explore?finds.findIndex(([x,z])=>hypot(s.x-x,s.z-z)<6):spots.findIndex(a=>abs(a[0]-s.z)<12)}
 function hud(){
  let arrived=s.finish>=0;
  el('hud').classList.toggle('arriving',arrived);
+ if(s.explore){freeHud();return}
  const step=zone(s.z);
  el('stage').textContent=String(step+1).padStart(2,'0')+' / 08';
  let name=stops[step][1+pref.lang],dist=s.dir>0?END-s.z:s.z;
@@ -964,6 +1389,19 @@ function hud(){
  el('msg').hidden=!msg;el('msg').textContent=msg;
  if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
 }
+function freeHud(){
+ let n=count(s.found),i=nearby(),v=button('visit');
+ el('where').textContent=i>=0?finds[i][2+pref.lang]:place(s.x,s.z);
+ el('stage').textContent=n+' / 4';
+ el('distance').textContent=Math.round(s.metres)+' m';
+ el('speed').textContent=(s.v<0?'R ':'')+Math.round(abs(s.v)*3.6)+' km/h';
+ el('hint').hidden=touch||!pref.hints||s.time>=8;
+ v.hidden=i<0;v.textContent=lang('Visit','చూడండి')+(touch?'':' · E');
+ button('cruise').classList.remove('live');button('cruise').removeAttribute('aria-pressed');
+ let msg=s.impact?(bank(s.x,s.z)<2?'Riverbank · Turn or reverse':'Blocked · Turn or reverse'):clock<noticeUntil?notice:touch&&pref.hints&&s.time<4?'Hold Brake to reverse':'';
+ el('msg').hidden=!msg;el('msg').textContent=msg;
+ if(pref.stats)el('info').textContent=fps+' fps · '+Math.round(triangles/1000)+'k tris · '+(software?'CPU':draws+' draws')+' · '+canvas.width+'×'+canvas.height
+}
 function photograph(){
  if(mode==='photo'){exitPanel();return}
  if(mode!=='ride')return;dialog='';mode='photo';s.photograph=true;resetKeys();
@@ -973,7 +1411,20 @@ function photograph(){
 }
 function action(a){
  if(mode==='ride'&&s.finish>=0)return;
- if(a==='play'||a==='restart')ride();
+ if(a==='explore'||a==='restart'&&s.explore)ride(false,true);
+ else if(a==='play'||a==='restart')ride();
+ else if(s.explore&&a==='toggleTour')return;
+ else if(a==='hide'){if(s.explore){s.hiddenHUD=!s.hiddenHUD;dialog='';resetKeys();views()}}
+ else if(s.explore&&(a==='reset'||a==='safe')){
+  let {metres,found,time}=s;s={...districtState(),metres,found,time};
+  resetKeys();dialog='';views();tell('Velugupalli · Safe ground')
+ }
+ else if(s.explore&&(a==='turn'||a==='cruise')){
+  s.heading+=PI;if(pref.calm)s.follow=s.heading;s.yawRate=s.v=s.lean=s.reverse=0;
+  resetKeys();dialog='';views()
+ }
+ else if(s.explore&&a==='cam'){s.cam=1-s.cam;tell(s.cam?'High view':'Follow')}
+
  else if(a==='tour')ride(true);
  else if(a==='home'){mode='menu';dialog='';s=startState();resetKeys();views()}
  else if(a==='back')exitPanel();
@@ -1004,6 +1455,7 @@ function bind(){
  for(let name of ['settings','cam','photo','bell','pause'])button(name).innerHTML=icon(name);
  document.body.classList.toggle('touch',touch);
  document.addEventListener('click',e=>{
+ if(s.hiddenHUD&&e.target===canvas&&mode==='ride'&&!dialog){action('hide');return}
  let b=e.target.closest('button[data-act]');if(b){b.blur();action(b.dataset.act)}
  else if(e.target===el('veil'))exitPanel()
  });
@@ -1025,14 +1477,14 @@ function bind(){
  if(key==='Escape'){e.preventDefault();if(!e.repeat)action(dialog||mode==='photo'?'back':'pause');return}
  if(!dialog&&mode==='end'&&!e.repeat&&(key==='KeyR'||key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();ride();return}
  if(dialog||mode==='end'||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName))return;
- if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ');if(move[key])holdInput(key,'up')}return}
+ if(mode==='menu'){if(!e.repeat&&['Enter','KeyW','ArrowUp','KeyJ'].includes(key)){e.preventDefault();ride(key==='KeyJ',key!=='KeyJ');if(move[key])holdInput(key,'up')}return}
  if(mode==='photo'){
  if(['KeyP','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
  e.preventDefault();if(key==='KeyP'){if(!e.repeat)exitPanel();return}
  let v=move[key];if(v==='left'||v==='right')photo.pan=clamp(photo.pan+(v==='left'?-.3:.3),-6,6);else photo.forward=clamp(photo.forward+(v==='up'?.4:-.4),-8,8);dirty=true}return
  }
  if(move[key]){e.preventDefault();if(e.repeat||s.finish>=0)return;if(s.tour){s.tour=false;views()}s.cruise=false;holdInput(key,move[key]);return}
- let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit'}[key];
+ let a={Space:'cruise',KeyC:'cam',KeyB:'bell',KeyR:'reset',KeyM:'mute',KeyP:'photo',KeyN:'journal',KeyJ:'toggleTour',KeyU:'turn',KeyE:'visit',KeyH:'hide'}[key];
  if(a){e.preventDefault();if(!e.repeat)action(a)}
  });
  window.addEventListener('keyup',e=>{if(move[e.code])releaseInput(e.code)});
@@ -1047,9 +1499,10 @@ function step(dt){
  clock+=dt;
  if(mode!=='ride')return;
  let old=s.found,arriving=s.finish<0;
- for(let t=dt;t>0;t-=1/60)advance(s,min(1/60,t),keys);
- if(s.found!==old){let i=spots.findIndex((_,j)=>(s.found^old)&1<<j);
- tell(spots[i][1+pref.lang]);pref.visits|=s.found;save()}
+ if(s.explore)s.calm=pref.calm;
+ for(let t=dt;t>0;t-=1/60)(s.explore?rideDistrict:advance)(s,min(1/60,t),keys);
+ if(s.found!==old){let places=s.explore?finds:spots,i=places.findIndex((_,j)=>(s.found^old)&1<<j);
+ tell(places[i][(s.explore?2:1)+pref.lang]);if(!s.explore)pref.visits|=s.found;save()}
  if(arriving&&s.finish>=0){resetKeys();views()}
  if(s.finish>=4.6){mode='end';views();resetKeys();el('end').querySelector('[data-act=restart]').focus({preventScroll:true})}
 }
