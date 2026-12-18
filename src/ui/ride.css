@@ -21,4 +21,8 @@ h1,h2,p{margin:0}h1{font:normal clamp(48px,9vw,157px)/1 Georgia,serif;letter-spa
 @media(max-aspect-ratio:4/5){#home{background:linear-gradient(#10271f99,#13282347 35%,transparent 57%,#0f231eeb);text-align:center}#title{position:absolute;top:15%;left:0;width:100%}h1{font-size:16vw}.subtitle,.actions{justify-content:center}#home .actions{position:fixed;left:0;right:0;bottom:13%}.subtitle:before{display:none}.foot{justify-content:center}#home .foot .row{justify-content:center}#where{font-size:16px}#hud .bar .row{max-width:48%;justify-content:flex-end}#msg{font-size:12px}.logo{font-size:9px}}
 @media(max-height:410px),(max-width:365px){h1{font-size:min(11vw,18vh)}#home .actions{margin-top:14px}.tel{font-size:16px}#home .actions button{padding:.72em 1em}.logo svg{width:26px}#msg{top:24%}#hud #hint{display:none}.foot button{font-size:12px}}
 @media(max-width:520px){.foot button{padding:.47em .34em}.logo{letter-spacing:.14em}.cap{letter-spacing:.13em}#home .bar:first-child button:first-child{padding:.63em .9em}}
-
+@media (max-width: 520px) {
+  .controls-help { font-size: 15px; line-height: 1.5; }
+  .controls-help .item { gap: 10px; }
+  .controls-help .item span:last-child { white-space: nowrap; font-weight: 600; }
+}

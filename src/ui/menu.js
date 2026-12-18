@@ -75,6 +75,7 @@ function show(id){
  let i=nearby();if(i<0){dialog='';views();return}
  title=spots[i][1];body='<p>'+['Keep the ticket in your shirt pocket. Sri Lakshmi is just over a kilometre down this road.','Stand still for a moment. Look for white egrets between the rows of rice.','The sunlight shifts across the road as the fronds move. Ring your bell and listen.','One glass of tea, a shady seat and a rumour that the balcony is already full.','Water runs between the fields. The road crosses to the opposite bank here.','Wait for the last coach. The barrier will lift on its own.','A pair of wooden boats drifts by the landing. Turn the camera towards the sun.','The crowd is already here. Your balcony seat is waiting.'][i]+'</p>'+wrap(btn('look','Look around','primary'),btn('resume','Keep riding'))
  }
+ el('panel').classList.toggle('controls-help',id==='controls');
  el('panel').innerHTML='<h2>'+title+'</h2>'+body;
  el('panel').parentElement.scrollTop=0;views()
 }
