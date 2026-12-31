@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="GODAVARI — The Village Ride — Eight Places, One Balcony Ticket, a Road to a Telugu First Show">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10211c"/>
+      <stop offset="60%" stop-color="#1a332a"/>
+      <stop offset="100%" stop-color="#243c29"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.80" cy="0.25" r="0.50">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.14" cy="0.90" r="0.44">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glowA)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glowB)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.25" fill="none" stroke="#375442" stroke-width="1.5"/>
+
+  <rect x="60" y="48" width="267" height="28" rx="14" fill="#f5c451" fill-opacity="0.13" stroke="#f5c451" stroke-opacity="0.4"/>
+  <circle cx="78" cy="62" r="4" fill="#f5c451"/>
+  <text x="92" y="66.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="#fde68a">STUDIO 369 · WEBGL2 &amp; AUDIO</text>
+
+  <text x="60" y="138" font-family="Segoe UI,system-ui,-apple-system,Roboto,sans-serif" font-size="42" font-weight="800" letter-spacing="-1.2" fill="#f8fafc">GODAVARI — The Village Ride</text>
+  <text x="60" y="178" font-family="Segoe UI,system-ui,-apple-system,Roboto,sans-serif" font-size="20" font-weight="500" fill="#cbd5e1">Eight Places, One Balcony Ticket, a Road to a Telugu First Show</text>
+
+  <rect x="60" y="210" width="56" height="4" rx="2" fill="#f5c451"/>
+  <rect x="122" y="210" width="18" height="4" rx="2" fill="#34d399"/>
+  <text x="154" y="217" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" fill="#94a3b8">Self-Contained JavaScript · WebGL2 · Web Audio · Zero Deps</text>
+
+  
+        <g transform="translate(908, 38)">
+          <rect x="0" y="0" width="236" height="204" rx="18" fill="#172b26" stroke="#f5c451" stroke-opacity="0.35" stroke-width="1.4"/>
+          <circle cx="176" cy="54" r="24" fill="#f5c451" fill-opacity="0.9"/>
+          <path d="M0 144 Q64 98 132 132 T236 118 L236 204 L0 204 Z" fill="#234136"/>
+          <path d="M0 166 Q78 132 146 158 T236 146 L236 204 L0 204 Z" fill="#325e3f"/>
+          <path d="M88 204 L124 148 L152 148 L178 204 Z" fill="#c79e65" fill-opacity="0.72"/>
+          <line x1="60" y1="62" x2="60" y2="148" stroke="#0d1e18" stroke-width="5"/>
+          <path d="M60 66 Q36 52 24 72 M60 66 Q84 48 98 68 M60 66 Q44 38 30 42 M60 66 Q76 34 94 40" stroke="#4d8b5a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="20" y="28" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#fde68a">8 SCENES · WEBGL2</text>
+        </g>
+</svg>

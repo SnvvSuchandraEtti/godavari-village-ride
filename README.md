@@ -1,57 +1,67 @@
-# GODAVARI — The Village Ride
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="GODAVARI — The Village Ride" width="100%" />
+</p>
 
-**Type:** Interactive WebGL2 Experience · Self-Contained JavaScript & Web Audio
+<p align="center">
+  <strong>Self-Contained WebGL2 &amp; Web Audio Cycling Journey · Zero Dependencies</strong><br />
+  <sub>
+    <a href="#preview">Preview</a> ·
+    <a href="#what-it-is">What It Is</a> ·
+    <a href="#what-it-has">What It Has</a> ·
+    <a href="#how-it-works">How It Works</a> ·
+    <a href="#run-locally">Run Locally</a>
+  </sub>
+</p>
+
+---
+
+## Preview
+
+![GODAVARI — The Village Ride rendered live in WebGL2](screenshots/godavari-1440.png)
+
+## What It Is
 
 *One balcony ticket, eight places, a road to a Telugu first show.*
 
-A self-contained WebGL2 and Web Audio cycling journey inspired by the canals, rice fields, birds, and coconut groves of Konaseema (with fictional village *Velugupalli* and *Sri Lakshmi Theatre*, showing the fictional *Velugu*). Built directly from source with **Node.js and zero external dependencies**.
+**GODAVARI — The Village Ride** is a self-contained **WebGL2, JavaScript, and Web Audio** 3D cycling experience inspired by the canals, emerald paddy fields, egrets, coconut groves, and village theatre cutouts of Konaseema, Andhra Pradesh (featuring the fictional *Velugupalli* and *Sri Lakshmi Theatre* showing *Velugu*).
 
 > [!NOTE]
-> The repository's default branch is **`chiru/godavari-ui-polish`**. Full creative and technical direction is documented in [`DESIGN.md`](DESIGN.md) and [`PROJECT_STATE.md`](PROJECT_STATE.md).
+> The repository's default branch is **`chiru/godavari-ui-polish`**. Creative &amp; technical direction lives in [`DESIGN.md`](DESIGN.md) and [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
-## Screenshot
+## What It Has
 
-![Godavari — The Village Ride](screenshots/godavari-1440.png)
+- **8 Hand-Crafted Scenes in 32 m Stretches:** Rural roads, paddy fields, canal balustrades, village muggu patterns, rail crossing interruption, river opening, marigold garlands, and cinema finale.
+- **Zero-Dependency Bundle (`dist/`):** Prebuilt standalone WebGL2 app requiring **no `npm install`** and **no CDN imports**.
+- **Automated Verification (`tests/`):** `node tests/check.cjs` verifies route, return, brakes, shoulders, rail, discovery, geometry, and camera invariants (**passing**).
+- **Offline Software Renderer:** Shares the exact live geometry and camera rigs for automated frame capture.
 
-## Technical Highlights
+## How It Works
 
-- **Self-contained WebGL2 + Web Audio:** Zero external packages or CDN imports.
-- **8 scenes, 32 m stretches:** Two foliage densities, cached visible geometry, capped pixel ratio, and adaptive resolution targeting 30 fps at medium on integrated graphics.
-- **Offline software renderer:** Shares game geometry and cameras for automated verification and capture.
-- **Bounded steering:** Road steering assistance, bounded shoulders, and level camera when the rider leans.
-
-## Project Structure
-
-```text
-godavari-village-ride/
-├── dist/             # Prebuilt self-contained WebGL2 bundle (index.html)
-├── src/              # Scene geometry, shaders, audio & ride controller source
-├── public/           # Static assets
-├── scripts/
-│   ├── build.cjs     # Zero-dependency Node build script
-│   └── serve.cjs     # Local HTTP preview server
-├── tests/
-│   ├── check.cjs     # Headless route & state checks
-│   └── browser.cjs   # Browser test harness
-├── DESIGN.md         # Visual & technical design specification
-└── PROJECT_STATE.md  # Reconstruction milestones
+```mermaid
+flowchart LR
+    Src["src/\n(Geometry · Shaders · Audio · Physics)"] -->|node scripts/build.cjs| Dist["dist/index.html\n(Standalone WebGL2 + Web Audio)"]
+    Dist --> GPU["Adaptive Resolution\n32m Cached Stretches · Two Foliage Densities"]
+    Src --> Tests["tests/check.cjs\n(Route · Brakes · Rail · Cameras)"]
 ```
+
+- **Performance-first:** Caches visible geometry, caps pixel ratio, uses two foliage densities, and adapts resolution targeting 30 fps on integrated graphics.
+- **Rider-friendly feel:** Road steering assistance, bounded shoulders, and a horizon-level camera when leaning.
 
 ## Run Locally
 
-Requires Node.js (zero `npm install` needed):
+Requires only **Node.js**:
 
 ```bash
 npm start
 ```
 
-Run checks and rebuild:
+Verify invariants or rebuild from source:
 
 ```bash
 npm test
 npm run build
 ```
 
-## References & Credits
+## Credits &amp; Inspiration
 
-Design references and inspiration notes are documented directly in [`DESIGN.md`](DESIGN.md). Velugupalli is fictional; no showcase code or assets from external references are included.
+Design inspiration and external references are listed in [`DESIGN.md`](DESIGN.md). Velugupalli and Velugu are fictional; no external showcase code or assets are bundled.
